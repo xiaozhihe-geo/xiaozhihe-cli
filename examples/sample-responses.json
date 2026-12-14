@@ -1,0 +1,77 @@
+{
+  "_notice": "以下全部为虚构品牌「清风茶具」与占位编号构造的脱敏 JSON 结构示例，用于说明 xzh 0.5.0 的 --json 输出形态。",
+  "me_success_exit_0": {
+    "data": {
+      "user_id": "00000000-0000-4000-8000-000000000001",
+      "tenant_id": "00000000-0000-4000-8000-000000000002",
+      "tenant_name": "清风茶具示例团队",
+      "role": "owner"
+    },
+    "meta": {
+      "request_id": "00000000-0000-4000-8000-000000000901",
+      "server_time": "2026-12-14T02:15:00Z",
+      "latest_version": "0.5.0",
+      "min_version": "0.3.0",
+      "skill_version": "0.5.0"
+    }
+  },
+  "kb_push_success_exit_0": {
+    "data": {
+      "id": "00000000-0000-4000-8000-000000000021",
+      "workspace_id": "00000000-0000-4000-8000-000000000010",
+      "folder_id": "00000000-0000-4000-8000-000000000031",
+      "title": "清风茶具耐热玻璃公道杯选购指南",
+      "kind": "doc",
+      "revision": 4,
+      "stance": "restrained",
+      "review": "reviewed",
+      "web_url": "https://www.xiaozhihe.com/app/brand?brand=00000000-0000-4000-8000-000000000010&doc=00000000-0000-4000-8000-000000000021"
+    },
+    "meta": {
+      "request_id": "00000000-0000-4000-8000-000000000902",
+      "server_time": "2026-12-14T02:18:10Z",
+      "latest_version": "0.5.0",
+      "min_version": "0.3.0",
+      "skill_version": "0.5.0"
+    }
+  },
+  "kb_push_revision_conflict_exit_5": {
+    "error": {
+      "code": "REVISION_CONFLICT",
+      "message": "网页或其他设备已保存新版",
+      "expected_revision": 3,
+      "current_revision": 4,
+      "updated_by": "示例运营成员",
+      "next_action": "请先执行 xzh kb pull 拉取最新版到另一文件，合并修改后再推送",
+      "request_id": "00000000-0000-4000-8000-000000000903"
+    },
+    "meta": {
+      "request_id": "00000000-0000-4000-8000-000000000903"
+    }
+  },
+  "rate_limited_exit_6": {
+    "error": {
+      "code": "RATE_LIMITED",
+      "message": "请求过于频繁，请稍后重试",
+      "retry_after": 30,
+      "request_id": "00000000-0000-4000-8000-000000000904"
+    },
+    "meta": {
+      "request_id": "00000000-0000-4000-8000-000000000904"
+    }
+  },
+  "upgrade_check_exit_0": {
+    "data": {
+      "version": "0.5.0",
+      "latest_version": "0.5.0",
+      "skill_version": "0.5.0",
+      "installed_skill_version": "0.5.0",
+      "binary_update_available": false,
+      "skill_update_available": false
+    },
+    "meta": {
+      "request_id": "00000000-0000-4000-8000-000000000905",
+      "server_time": "2026-12-14T02:20:00Z"
+    }
+  }
+}

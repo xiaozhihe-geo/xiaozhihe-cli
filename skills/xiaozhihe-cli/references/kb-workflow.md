@@ -1,0 +1,72 @@
+# 品牌知识库、图文与写作指南
+
+## 定位与拉取
+
+用 `xzh kb search "产品介绍" --brand <品牌编号> --json` 定位稿件，用 `xzh kb tree --brand <品牌编号> --json` 核对文件夹、标题与状态。用返回的真实编号执行
+
+```sh
+xzh kb pull <文档编号> --brand <品牌编号> -o base.md --json
+```
+
+保留这份未经修改的底稿，复制成工作稿后编辑。YAML 文件头的 `workspace_id`、`doc_id`、`revision`、`kind` 原样保留。已有稿件中的依据标记 `[1]` 与 `refs` 对应，事实空缺 `【待补充：…】` 只用用户给出的事实补齐。保留未改动的图注、图片编号、摘要、封面和其他发布素材。PDF 只能拉取已提取文字；要编辑时用 create 另存为文章。
+
+## 新建、改稿、核对、移动和回收站
+
+| 意图 | 操作及回执 |
+|---|---|
+| 新建 | 将正文写入 Markdown，执行 `xzh kb create --brand <品牌编号> --folder <文件夹编号> -f article.md --json`。新文档待核对，输入原稿保留。取回文档编号、网页链接及首版版本 |
+| 改稿 | 在工作稿内按已确认事实修改，执行 `xzh kb push article.md --note "校正产品说明" --json`。仅成功才回写本地工作稿。返回网页链接与新版版本号 |
+| 标记已核对 | 请用户确认文档和确切版本，再执行 `xzh kb review <文档编号> --brand <品牌编号> --revision <已确认版本> --json`。遇到网页已更新时重新核对 |
+| 移动 | 先从目录核实目标，执行 `xzh kb move <文档编号> --brand <品牌编号> --folder <目标文件夹编号> --json`，再读目录核对 |
+| 移入回收站 | 请用户确认文章名和品牌，再执行 `xzh kb trash <文档编号> --brand <品牌编号> --json`。保留期 30 天，需要恢复时请本人打开网页回收站 |
+
+大幅改写已核对稿件前先说清改写范围，请用户确认。写入后以服务返回的 `web_url` 和 `revision` 交付；本地另有改动的提示须一并转述。
+
+## 正文插图与封面
+
+正文支持 `![图注](图示/步骤.png)`、`![](<图示/带 空格.png>)` 和公开 HTTP(S) 图片。原有 `![说明](kbimg:uuid)` 原样保留，代码示例里的图片语法仍是文字。相对路径以文稿目录为基准。仅当使用者允许读取其他目录时传 `--image-root <目录>`。
+
+外链图由本机 CLI 下载，逐跳核验地址与目标 IP，不发送小纸鹤凭据或浏览器 Cookie。只允许公开的 HTTP(S) 图片，拒绝内网、无效图片和超限响应。每张最多 5 MB，正文支持 PNG、JPEG、WebP、GIF，封面支持 PNG、JPEG、WebP。每张图与封面均通过本机预检后才上传并提交。外站拒绝下载时让用户提供可读取的本地图片，再替换工作稿中的地址。
+
+```sh
+xzh kb create --brand <品牌编号> --folder <文件夹编号> -f article.md --cover cover.png --json
+xzh kb push article.md --image-root ../图示 --cover 新封面.jpg --json
+xzh kb pull <文档编号> --brand <品牌编号> -o article.md --with-images --json
+```
+
+显式 `--cover` 相对于终端当前目录，也可使用公开图片网址。CLI 将图片转存到本品牌图库，自动替换正文图片编号；同品牌同用途的相同内容可复用，换了图片内容则产生新编号，旧稿仍用原图。不换封面时保留完整 `publish_meta`。
+
+`--with-images` 把插图和封面放进同名 `article.assets/`，另选目录需同时给 `--images-dir <目录>`。Markdown 中仍保留品牌图片编号，JSON 的 `data.images` 给出本地图片与用途；以回执确认图片是否都到齐。
+
+## 单独操作图库
+
+- `xzh kb image upload 插图.png --brand <品牌编号> --kind inline --label "操作流程" --json`。封面用 `--kind cover`。回执 `reused: true` 表示复用已有记录，其原说明保留。
+- `xzh kb image list --brand <品牌编号> --json` 读取最近 40 张图片。先核对用途再复用返回的编号。
+- `xzh kb image pull <图片编号> --brand <品牌编号> -o 查看.png --json` 单独下载图片。使用品牌凭据完成，不能把私有图片地址当公开信源。
+
+## 409 时的三步合并
+
+1. 保留底稿和本地改稿，另用 `xzh kb pull <文档编号> --brand <品牌编号> -o latest.md --json` 取回最新网页稿。不得用同一输出路径覆盖本地文件。
+2. 比较底稿、本地改稿、网页最新版。将本轮独有的改动合并到最新版的副本，连同两边保留的引用、图片与封面一并核对。同段有实质分歧时展示双方原句，请用户决定。
+3. 使用刚拉取的文件头推送合并稿，写明修改原因，核对回执版本与网页链接。禁止手调版本号强行覆盖。如果网页又有修改，重复上述步骤。
+
+## AI 写作指南
+
+用 `xzh kb guide get --brand <品牌编号> -o guide.json --json` 取得指南及版本，保留底稿。只修改 `guide` 中用户指定的条目，保留 `revision`。提交前列出改动、说明将影响这个品牌后续写作并取得确认。执行 `xzh kb guide push guide.json --brand <品牌编号> --json`，按实际回执交付。遇到冲突用 guide get 另取最新版，按上述三方合并原则处理。此工作流不调用收费模型。
+
+## 写作尺度、审稿与发布预检
+
+`kb guide get` 返回可编辑的品牌指南、只读的 `platform_defaults` 和 `stances`。宽松 `full` 适合品牌完整介绍，标准 `restrained` 写行业方法，严格 `strict` 写专业实操。标题直接点题，去掉括号版本名。拉取文件的 YAML 文件头带 `stance`；创建和推送可用 `--stance` 覆盖文件头。
+
+```sh
+xzh kb create --brand <品牌编号> --folder <文件夹编号> -f article.md --stance full --json
+xzh kb push article.md --stance strict --json
+xzh kb audit <文档编号> --brand <品牌编号> --stance strict --prompt "读者能从正文得到什么答案？" --json
+xzh kb rewrite <文档编号> --brand <品牌编号> --stance strict --prompt "按建议补清操作步骤" --json
+xzh kb rewrite <文档编号> --brand <品牌编号> --stance strict --save-as "如何核对资料来源" --json
+xzh publish check <文档编号> --brand <品牌编号> --sites csdn.net,zhihu.com --json
+```
+
+审稿只读正文，回复含主问题覆盖、修改建议、建议标题与风险原句。追问或按上轮建议改稿时，把最近最多 12 条消息写为 JSON 数组（每条含 `role` 与 `content`），用 `--history 文件.json` 传入。审稿和改写均使用会员 Token。原地改写返回改前版本编号，网页可撤销；另存会把新稿放在原文件夹，两种结果均待核对。调用方重试同一改写时复用同一 `--request-id`、`--revision` 和参数。
+
+发布预检不消耗 Token。省略 `--sites` 会返回全部平台，结果列出高危和留意原句，以及平台是否支持外链、是否默认保留。实际发稿由用户在网页流程中发起。

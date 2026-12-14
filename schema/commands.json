@@ -1,0 +1,521 @@
+{
+  "cli": "xzh",
+  "version": "0.5.0",
+  "skill_version": "0.5.0",
+  "min_version": "0.3.0",
+  "released_at": "2026-12-13T00:00:00Z",
+  "official_docs_url": "https://www.xiaozhihe.com/cli/docs",
+  "install_instructions_url": "https://www.xiaozhihe.com/cli/install.md",
+  "latest_manifest_url": "https://www.xiaozhihe.com/cli/latest.json",
+  "global_options": {
+    "--json": "机器可读 JSON 输出（返回 data/meta 或 error/meta 结构）",
+    "--brand": "品牌 UUID；品牌级命令使用，当前组织仅有一个可见品牌时可省略",
+    "-f": "--file 的简写（指定输入 Markdown 文件）",
+    "-o": "--output 的简写（指定本地输出文件或目录）"
+  },
+  "option_types": {
+    "stance": "写作尺度：full（宽松）、restrained（标准）或 strict（严格）",
+    "prompt": "本轮审稿或改写要求，最多 500 字",
+    "history": "最近最多 12 条审稿对话的 JSON 文件（每条含 role 与 content）",
+    "save-as": "在原文件夹另存的新稿标题",
+    "sites": "逗号分隔的目标平台域名或平台代号",
+    "device": "设备名称，最多 80 字",
+    "url": "公开可访问的文章网址",
+    "platform": "信源平台名称",
+    "title": "文章标题",
+    "folder": "目标文件夹 UUID（新建时也可从 YAML 头 folder_id 读取）",
+    "file": "输入 Markdown 文件路径",
+    "output": "本地输出文件或目录路径",
+    "note": "修改原因说明，最多 200 字",
+    "request-id": "幂等提交 UUID",
+    "revision": "正整数文档版本号（缺省时先读取当前文档版本）",
+    "offset": "分页偏移量，非负整数",
+    "limit": "单页条数，1 至 100 的整数",
+    "cover": "封面本地图片文件或公开 HTTP(S) 图片网址",
+    "image-root": "显式允许额外读取的本地图片目录",
+    "with-images": "开关：拉取稿件时同时下载正文插图和封面",
+    "images-dir": "指定图片输出目录（需与 --with-images 同用）",
+    "with-geo": "开关：导出资料包时附加近期网页监测指标与诊断摘要",
+    "include-pending": "开关：导出资料包时同时包含待核对草稿",
+    "zip": "开关：导出资料包时生成或保留压缩包",
+    "check": "开关：仅检查新版本，不修改本机安装",
+    "kind": "图片用途：inline（正文插图）或 cover（封面）",
+    "label": "图库说明，最多 80 字"
+  },
+  "exit_codes": {
+    "0": "成功",
+    "1": "其他错误或网络异常",
+    "2": "参数或输入文件错误",
+    "3": "未登录、授权失效或已撤销",
+    "4": "权限不足或品牌为只读状态",
+    "5": "版本冲突（409）或重复提交编号冲突",
+    "6": "触发限频（按 error.retry_after 秒数退避）",
+    "7": "客户端低于最低兼容版本，需先执行 xzh upgrade"
+  },
+  "commands": [
+    {
+      "command": "schema",
+      "category": "setup-and-auth",
+      "access": "local",
+      "brand_scoped": false,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看全部命令与参数"
+    },
+    {
+      "command": "version",
+      "category": "setup-and-auth",
+      "access": "local",
+      "brand_scoped": false,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看客户端版本"
+    },
+    {
+      "command": "upgrade",
+      "category": "setup-and-auth",
+      "access": "local",
+      "brand_scoped": false,
+      "arguments": [],
+      "options": [
+        "check"
+      ],
+      "required_options": [],
+      "description": "检查并同步升级命令行与技能包"
+    },
+    {
+      "command": "auth login",
+      "category": "setup-and-auth",
+      "access": "oauth",
+      "brand_scoped": false,
+      "arguments": [],
+      "options": [
+        "device"
+      ],
+      "required_options": [],
+      "description": "打开浏览器确认设备和组织"
+    },
+    {
+      "command": "auth status",
+      "category": "setup-and-auth",
+      "access": "read",
+      "brand_scoped": false,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "核验当前连接"
+    },
+    {
+      "command": "auth logout",
+      "category": "setup-and-auth",
+      "access": "write",
+      "brand_scoped": false,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "撤销本机连接"
+    },
+    {
+      "command": "me",
+      "category": "setup-and-auth",
+      "access": "read",
+      "brand_scoped": false,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看账号与组织"
+    },
+    {
+      "command": "brand list",
+      "category": "brand-and-export",
+      "access": "read",
+      "brand_scoped": false,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "列出可见品牌"
+    },
+    {
+      "command": "export",
+      "category": "brand-and-export",
+      "access": "read-export",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [
+        "output",
+        "with-geo",
+        "include-pending",
+        "zip"
+      ],
+      "required_options": [
+        "output"
+      ],
+      "description": "将当前品牌资料包导出到本地目录"
+    },
+    {
+      "command": "brand profile",
+      "category": "brand-and-export",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看品牌资料与已确认事实"
+    },
+    {
+      "command": "source list",
+      "category": "sources",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看官网、账号与公开文章"
+    },
+    {
+      "command": "source add-article",
+      "category": "sources",
+      "access": "write",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [
+        "url",
+        "platform",
+        "title"
+      ],
+      "required_options": [
+        "url"
+      ],
+      "description": "登记已公开的文章网址"
+    },
+    {
+      "command": "kb tree",
+      "category": "kb-documents",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看文件夹与文档"
+    },
+    {
+      "command": "kb search",
+      "category": "kb-documents",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [
+        "关键词"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "搜索知识库"
+    },
+    {
+      "command": "kb pull",
+      "category": "kb-documents",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [
+        "文档编号"
+      ],
+      "options": [
+        "output",
+        "with-images",
+        "images-dir"
+      ],
+      "required_options": [],
+      "description": "拉取带 YAML 文件头的 Markdown"
+    },
+    {
+      "command": "kb create",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [
+        "folder",
+        "file",
+        "cover",
+        "image-root",
+        "stance",
+        "note",
+        "request-id"
+      ],
+      "required_options": [
+        "file"
+      ],
+      "description": "在指定文件夹创建待核对文档"
+    },
+    {
+      "command": "kb push",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "arguments": [
+        "文件"
+      ],
+      "options": [
+        "cover",
+        "image-root",
+        "stance",
+        "note",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "按文件版本保存改稿"
+    },
+    {
+      "command": "kb image upload",
+      "category": "kb-images",
+      "access": "write",
+      "brand_scoped": true,
+      "arguments": [
+        "图片文件"
+      ],
+      "options": [
+        "kind",
+        "label"
+      ],
+      "required_options": [],
+      "description": "上传并复用品牌正文图或封面"
+    },
+    {
+      "command": "kb image list",
+      "category": "kb-images",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看品牌最近 40 张图库图片"
+    },
+    {
+      "command": "kb image pull",
+      "category": "kb-images",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [
+        "图片编号"
+      ],
+      "options": [
+        "output"
+      ],
+      "required_options": [
+        "output"
+      ],
+      "description": "下载一张私有图片到指定文件"
+    },
+    {
+      "command": "kb audit",
+      "category": "audit-and-publish-check",
+      "access": "read-token",
+      "brand_scoped": true,
+      "arguments": [
+        "文档编号"
+      ],
+      "options": [
+        "stance",
+        "prompt",
+        "history",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "按口径审稿、回答追问并给出修改建议"
+    },
+    {
+      "command": "kb rewrite",
+      "category": "audit-and-publish-check",
+      "access": "write-token",
+      "brand_scoped": true,
+      "arguments": [
+        "文档编号"
+      ],
+      "options": [
+        "stance",
+        "prompt",
+        "history",
+        "save-as",
+        "revision",
+        "request-id"
+      ],
+      "required_options": [
+        "stance"
+      ],
+      "description": "按审稿建议修改本篇或另存新稿，进入待核对"
+    },
+    {
+      "command": "publish check",
+      "category": "audit-and-publish-check",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [
+        "文档编号"
+      ],
+      "options": [
+        "sites"
+      ],
+      "required_options": [],
+      "description": "查看目标平台的风险原句和外链状态"
+    },
+    {
+      "command": "kb review",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "arguments": [
+        "文档编号"
+      ],
+      "options": [
+        "revision"
+      ],
+      "required_options": [],
+      "description": "确认指定版本"
+    },
+    {
+      "command": "kb move",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "arguments": [
+        "文档编号"
+      ],
+      "options": [
+        "folder"
+      ],
+      "required_options": [
+        "folder"
+      ],
+      "description": "移动到指定文件夹"
+    },
+    {
+      "command": "kb trash",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "arguments": [
+        "文档编号"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "移至三十天回收站"
+    },
+    {
+      "command": "kb guide get",
+      "category": "kb-guide",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [
+        "output"
+      ],
+      "required_options": [],
+      "description": "读取带版本的 JSON 写作指南"
+    },
+    {
+      "command": "kb guide push",
+      "category": "kb-guide",
+      "access": "write",
+      "brand_scoped": true,
+      "arguments": [
+        "文件"
+      ],
+      "options": [
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "保存已编辑的 JSON 写作指南"
+    },
+    {
+      "command": "monitor overview",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看监测概览"
+    },
+    {
+      "command": "monitor answers",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [
+        "offset",
+        "limit"
+      ],
+      "required_options": [],
+      "description": "分页读取监测原话"
+    },
+    {
+      "command": "question list",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看已确认问题集"
+    },
+    {
+      "command": "diagnosis list",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看三项诊断"
+    },
+    {
+      "command": "diagnosis show",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [
+        "site|search|answer"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看单项诊断"
+    },
+    {
+      "command": "optimization list",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看优化事项"
+    },
+    {
+      "command": "report list",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [],
+      "options": [
+        "offset",
+        "limit"
+      ],
+      "required_options": [],
+      "description": "查看历史报告"
+    },
+    {
+      "command": "report show",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "arguments": [
+        "报告编号"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "读取报告详情"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 账号、套餐、采集或产品使用咨询
+    url: https://www.xiaozhihe.com/faq
+    about: 涉及小纸鹤账号权限、会员订阅、浏览器采集或产品功能咨询，请查阅官网常见问题或联系 hello@xiaozhihe.com。
+  - name: 报告安全漏洞（私密渠道）
+    url: https://github.com/xiaozhihe-geo/xiaozhihe-cli/blob/main/SECURITY.md
+    about: 请勿在公开 Issue 中披露安全漏洞或粘贴授权凭据，请按安全策略通过邮件私密上报。
