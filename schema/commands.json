@@ -1,51 +1,102 @@
 {
   "cli": "xzh",
-  "version": "0.5.0",
-  "skill_version": "0.5.0",
+  "version": "0.6.0",
+  "skill_version": "0.6.0",
   "min_version": "0.3.0",
-  "released_at": "2026-12-13T00:00:00Z",
+  "released_at": "2026-12-14T00:00:00Z",
   "official_docs_url": "https://www.xiaozhihe.com/cli/docs",
   "install_instructions_url": "https://www.xiaozhihe.com/cli/install.md",
   "latest_manifest_url": "https://www.xiaozhihe.com/cli/latest.json",
   "global_options": {
     "--json": "机器可读 JSON 输出（返回 data/meta 或 error/meta 结构）",
     "--brand": "品牌 UUID；品牌级命令使用，当前组织仅有一个可见品牌时可省略",
-    "-f": "--file 的简写（指定输入 Markdown 文件）",
+    "-f": "--file 的简写（指定 JSON、Markdown 或上传文件）",
     "-o": "--output 的简写（指定本地输出文件或目录）"
   },
   "option_types": {
-    "stance": "写作尺度：full（宽松）、restrained（标准）或 strict（严格）",
-    "prompt": "本轮审稿或改写要求，最多 500 字",
-    "history": "最近最多 12 条审稿对话的 JSON 文件（每条含 role 与 content）",
-    "save-as": "在原文件夹另存的新稿标题",
-    "sites": "逗号分隔的目标平台域名或平台代号",
-    "device": "设备名称，最多 80 字",
-    "url": "公开可访问的文章网址",
-    "platform": "信源平台名称",
-    "title": "文章标题",
-    "folder": "目标文件夹 UUID（新建时也可从 YAML 头 folder_id 读取）",
-    "file": "输入 Markdown 文件路径",
-    "output": "本地输出文件或目录路径",
-    "note": "修改原因说明，最多 200 字",
-    "request-id": "幂等提交 UUID",
-    "revision": "正整数文档版本号（缺省时先读取当前文档版本）",
-    "offset": "分页偏移量，非负整数",
-    "limit": "单页条数，1 至 100 的整数",
-    "cover": "封面本地图片文件或公开 HTTP(S) 图片网址",
-    "image-root": "显式允许额外读取的本地图片目录",
-    "with-images": "开关：拉取稿件时同时下载正文插图和封面",
-    "images-dir": "指定图片输出目录（需与 --with-images 同用）",
-    "with-geo": "开关：导出资料包时附加近期网页监测指标与诊断摘要",
-    "include-pending": "开关：导出资料包时同时包含待核对草稿",
-    "zip": "开关：导出资料包时生成或保留压缩包",
+    "action": "操作类型",
+    "before": "历史版本上界",
+    "brand": "品牌编号或团队审计筛选",
+    "category": "品类",
     "check": "开关：仅检查新版本，不修改本机安装",
-    "kind": "图片用途：inline（正文插图）或 cover（封面）",
-    "label": "图库说明，最多 80 字"
+    "checks": "检查项，逗号分隔",
+    "comparable": "仅可比样本",
+    "confirm-token-cost": "取得本轮用户明确确认后执行单次收费任务",
+    "cover": "封面本地图片文件或公开 HTTP(S) 图片网址",
+    "curve": "是否返回曲线，true或false",
+    "days": "报告分享天数，0、7或30",
+    "device": "设备名称，最多 80 字",
+    "doc-id": "发布文档编号",
+    "dry-run": "仅预览清理范围",
+    "end": "截止日期",
+    "estimate": "只读查询余额和预估，不执行任务",
+    "expected-at": "发布记录更新时间",
+    "expected-revision": "当前版本",
+    "file": "输入 JSON、Markdown 或上传文件路径",
+    "folder": "目标文件夹 UUID（新建时也可从 YAML 头 folder_id 读取）",
+    "history": "最近最多 12 条审稿对话的 JSON 文件（每条含 role 与 content）",
+    "ids": "回答编号，逗号分隔",
+    "image-root": "显式允许额外读取的本地图片目录",
+    "images-dir": "指定图片输出目录（需与 --with-images 同用）",
+    "include-draft": "包含问题草稿",
+    "include-pending": "开关：导出资料包时同时包含待核对草稿",
+    "industry": "行业",
+    "inline": "内联读取",
+    "intent": "问题分类",
+    "item-id": "优化事项编号",
+    "kind": "诊断、问题、报告类型或图片用途",
+    "label": "图库说明，最多 80 字",
+    "limit": "单页条数，1 至 100 的整数",
+    "member": "成员编号",
+    "mode": "诊断模式",
+    "move": "移动文件夹",
+    "name": "名称",
+    "note": "修改原因说明，最多 200 字",
+    "offset": "分页偏移量，非负整数",
+    "omit-images": "重试时忽略图片",
+    "output": "本地输出文件或目录路径",
+    "page": "页码",
+    "parent-id": "父文件夹编号",
+    "password": "报告分享四位密码",
+    "period": "本期current或上期previous",
+    "platform": "信源平台名称",
+    "prompt": "本轮审稿或改写要求，最多 500 字",
+    "providers": "AI平台，逗号分隔",
+    "q": "搜索词",
+    "question-id": "问题编号",
+    "question-ids": "问题编号，逗号分隔",
+    "reason": "退回原因",
+    "refresh": "重试时刷新原稿",
+    "remove-own-source": "同时移除我方信源",
+    "removed-at": "单条移除回执时间",
+    "report-day": "报告日期",
+    "request-id": "幂等提交 UUID",
+    "review-only": "仅待复核",
+    "revision": "正整数文档版本号（缺省时先读取当前文档版本）",
+    "round": "任务轮次",
+    "run-id": "诊断编号",
+    "save-as": "在原文件夹另存的新稿标题",
+    "scope": "分析或诊断范围",
+    "show-source": "报告显示来源，true或false",
+    "site": "平台域名",
+    "sites": "逗号分隔的目标平台域名或平台代号",
+    "stance": "写作尺度：full（宽松）、restrained（标准）或 strict（严格）",
+    "state": "工单状态",
+    "status": "品牌状态或清理状态列表",
+    "task-id": "发布任务编号",
+    "title": "文章标题",
+    "topic": "选题",
+    "url": "公开可访问的文章网址",
+    "version": "发布记录版本",
+    "version-id": "文档版本编号",
+    "with-geo": "开关：导出资料包时附加近期网页监测指标与诊断摘要",
+    "with-images": "开关：拉取稿件时同时下载正文插图和封面",
+    "zip": "开关：导出资料包时生成或保留压缩包"
   },
   "exit_codes": {
     "0": "成功",
     "1": "其他错误或网络异常",
-    "2": "参数或输入文件错误",
+    "2": "参数、输入文件错误或待确认 Token 费用",
     "3": "未登录、授权失效或已撤销",
     "4": "权限不足或品牌为只读状态",
     "5": "版本冲突（409）或重复提交编号冲突",
@@ -58,6 +109,8 @@
       "category": "setup-and-auth",
       "access": "local",
       "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [],
       "required_options": [],
@@ -68,6 +121,8 @@
       "category": "setup-and-auth",
       "access": "local",
       "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [],
       "required_options": [],
@@ -78,6 +133,8 @@
       "category": "setup-and-auth",
       "access": "local",
       "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [
         "check"
@@ -90,6 +147,8 @@
       "category": "setup-and-auth",
       "access": "oauth",
       "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [
         "device"
@@ -102,6 +161,8 @@
       "category": "setup-and-auth",
       "access": "read",
       "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [],
       "required_options": [],
@@ -112,6 +173,8 @@
       "category": "setup-and-auth",
       "access": "write",
       "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [],
       "required_options": [],
@@ -122,6 +185,8 @@
       "category": "setup-and-auth",
       "access": "read",
       "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [],
       "required_options": [],
@@ -132,6 +197,8 @@
       "category": "brand-and-export",
       "access": "read",
       "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [],
       "required_options": [],
@@ -142,6 +209,8 @@
       "category": "brand-and-export",
       "access": "read-export",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [
         "output",
@@ -159,6 +228,8 @@
       "category": "brand-and-export",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [],
       "required_options": [],
@@ -169,6 +240,8 @@
       "category": "sources",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [],
       "required_options": [],
@@ -179,6 +252,8 @@
       "category": "sources",
       "access": "write",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [
         "url",
@@ -195,6 +270,8 @@
       "category": "kb-documents",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [],
       "required_options": [],
@@ -205,6 +282,8 @@
       "category": "kb-documents",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [
         "关键词"
       ],
@@ -217,6 +296,8 @@
       "category": "kb-documents",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [
         "文档编号"
       ],
@@ -233,6 +314,8 @@
       "category": "kb-documents",
       "access": "write",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [
         "folder",
@@ -253,6 +336,8 @@
       "category": "kb-documents",
       "access": "write",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [
         "文件"
       ],
@@ -271,6 +356,8 @@
       "category": "kb-images",
       "access": "write",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [
         "图片文件"
       ],
@@ -286,6 +373,8 @@
       "category": "kb-images",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [],
       "required_options": [],
@@ -296,6 +385,8 @@
       "category": "kb-images",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [
         "图片编号"
       ],
@@ -312,6 +403,8 @@
       "category": "audit-and-publish-check",
       "access": "read-token",
       "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "按口径审稿、回答追问并给出修改建议会消耗会员 Token，按实际用量计费。",
       "arguments": [
         "文档编号"
       ],
@@ -319,7 +412,10 @@
         "stance",
         "prompt",
         "history",
-        "request-id"
+        "request-id",
+        "file",
+        "confirm-token-cost",
+        "estimate"
       ],
       "required_options": [],
       "description": "按口径审稿、回答追问并给出修改建议"
@@ -329,6 +425,8 @@
       "category": "audit-and-publish-check",
       "access": "write-token",
       "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "按审稿建议修改本篇或另存新稿，进入待核对会消耗会员 Token，按实际用量计费。",
       "arguments": [
         "文档编号"
       ],
@@ -338,7 +436,10 @@
         "history",
         "save-as",
         "revision",
-        "request-id"
+        "request-id",
+        "file",
+        "confirm-token-cost",
+        "estimate"
       ],
       "required_options": [
         "stance"
@@ -347,9 +448,11 @@
     },
     {
       "command": "publish check",
-      "category": "audit-and-publish-check",
+      "category": "publish",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [
         "文档编号"
       ],
@@ -364,6 +467,8 @@
       "category": "kb-documents",
       "access": "write",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [
         "文档编号"
       ],
@@ -378,6 +483,8 @@
       "category": "kb-documents",
       "access": "write",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [
         "文档编号"
       ],
@@ -394,6 +501,8 @@
       "category": "kb-documents",
       "access": "write",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [
         "文档编号"
       ],
@@ -406,6 +515,8 @@
       "category": "kb-guide",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [
         "output"
@@ -418,6 +529,8 @@
       "category": "kb-guide",
       "access": "write",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [
         "文件"
       ],
@@ -432,8 +545,14 @@
       "category": "geo-insights",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
-      "options": [],
+      "options": [
+        "end",
+        "intent",
+        "curve"
+      ],
       "required_options": [],
       "description": "查看监测概览"
     },
@@ -442,10 +561,13 @@
       "category": "geo-insights",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [
         "offset",
-        "limit"
+        "limit",
+        "review-only"
       ],
       "required_options": [],
       "description": "分页读取监测原话"
@@ -455,8 +577,12 @@
       "category": "geo-insights",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
-      "options": [],
+      "options": [
+        "include-draft"
+      ],
       "required_options": [],
       "description": "查看已确认问题集"
     },
@@ -465,6 +591,8 @@
       "category": "geo-insights",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [],
       "required_options": [],
@@ -475,6 +603,8 @@
       "category": "geo-insights",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [
         "site|search|answer"
       ],
@@ -487,6 +617,8 @@
       "category": "geo-insights",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [],
       "required_options": [],
@@ -497,10 +629,13 @@
       "category": "geo-insights",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [],
       "options": [
         "offset",
-        "limit"
+        "limit",
+        "kind"
       ],
       "required_options": [],
       "description": "查看历史报告"
@@ -510,12 +645,2217 @@
       "category": "geo-insights",
       "access": "read",
       "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
       "arguments": [
         "报告编号"
       ],
       "options": [],
       "required_options": [],
       "description": "读取报告详情"
+    },
+    {
+      "command": "me update",
+      "category": "setup-and-auth",
+      "access": "write",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "更新账号资料"
+    },
+    {
+      "command": "auth devices",
+      "category": "setup-and-auth",
+      "access": "read",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看本组织授权设备"
+    },
+    {
+      "command": "auth device-revoke",
+      "category": "setup-and-auth",
+      "access": "write",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "grant_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "撤销设备授权"
+    },
+    {
+      "command": "billing status",
+      "category": "billing",
+      "access": "read",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看会员状态和Token余额"
+    },
+    {
+      "command": "billing plans",
+      "category": "billing",
+      "access": "read",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看会员方案"
+    },
+    {
+      "command": "billing usage",
+      "category": "billing",
+      "access": "read",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "period"
+      ],
+      "required_options": [],
+      "description": "查看Token用量"
+    },
+    {
+      "command": "team list",
+      "category": "team",
+      "access": "read",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看团队成员"
+    },
+    {
+      "command": "team audit",
+      "category": "team",
+      "access": "read",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "page",
+        "member",
+        "brand"
+      ],
+      "required_options": [],
+      "description": "查看团队操作记录"
+    },
+    {
+      "command": "invite status",
+      "category": "invite",
+      "access": "read",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看邀请记录"
+    },
+    {
+      "command": "competitor find",
+      "category": "competitor",
+      "access": "write",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "name"
+      ],
+      "required_options": [],
+      "description": "免费查找竞品"
+    },
+    {
+      "command": "competitor poll",
+      "category": "competitor",
+      "access": "read",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "job_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看竞品检索进度"
+    },
+    {
+      "command": "helper download",
+      "category": "helper",
+      "access": "read",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "output"
+      ],
+      "required_options": [
+        "output"
+      ],
+      "description": "下载助手安装包"
+    },
+    {
+      "command": "support list",
+      "category": "support",
+      "access": "read",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "offset",
+        "state"
+      ],
+      "required_options": [],
+      "description": "查看工单列表"
+    },
+    {
+      "command": "support show",
+      "category": "support",
+      "access": "read",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "report_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看工单详情"
+    },
+    {
+      "command": "support number",
+      "category": "support",
+      "access": "read",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "number"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "按编号查看工单"
+    },
+    {
+      "command": "support create",
+      "category": "support",
+      "access": "write",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "新建工单"
+    },
+    {
+      "command": "support report",
+      "category": "support",
+      "access": "write",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "上报异常"
+    },
+    {
+      "command": "support reply",
+      "category": "support",
+      "access": "write",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "report_id"
+      ],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "补充工单"
+    },
+    {
+      "command": "support read",
+      "category": "support",
+      "access": "write",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "report_id"
+      ],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "标记工单已读"
+    },
+    {
+      "command": "support attach",
+      "category": "support",
+      "access": "write",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "report_id"
+      ],
+      "options": [
+        "file"
+      ],
+      "required_options": [
+        "file"
+      ],
+      "description": "上传工单截图"
+    },
+    {
+      "command": "support attachment",
+      "category": "support",
+      "access": "read",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "report_id",
+        "attachment_id"
+      ],
+      "options": [
+        "output"
+      ],
+      "required_options": [
+        "output"
+      ],
+      "description": "下载工单截图"
+    },
+    {
+      "command": "brand create",
+      "category": "brand-and-export",
+      "access": "write",
+      "brand_scoped": false,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "name",
+        "industry",
+        "category"
+      ],
+      "required_options": [],
+      "description": "创建品牌"
+    },
+    {
+      "command": "brand show",
+      "category": "brand-and-export",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看品牌"
+    },
+    {
+      "command": "brand rename",
+      "category": "brand-and-export",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "name"
+      ],
+      "required_options": [],
+      "description": "重命名品牌"
+    },
+    {
+      "command": "brand status",
+      "category": "brand-and-export",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "status"
+      ],
+      "required_options": [],
+      "description": "归档或恢复品牌"
+    },
+    {
+      "command": "brand update",
+      "category": "brand-and-export",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "更新品牌资料"
+    },
+    {
+      "command": "brand log",
+      "category": "brand-and-export",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看品牌变更记录"
+    },
+    {
+      "command": "brand facts push",
+      "category": "brand-and-export",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "保存品牌事实"
+    },
+    {
+      "command": "brand material upload",
+      "category": "brand-and-export",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file"
+      ],
+      "required_options": [
+        "file"
+      ],
+      "description": "上传品牌资料并提取文字"
+    },
+    {
+      "command": "brand facts organize-status",
+      "category": "brand-and-export",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看品牌事实整理进度"
+    },
+    {
+      "command": "brand facts organize",
+      "category": "brand-and-export",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "AI整理品牌事实会消耗会员 Token，按实际用量计费。",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI整理品牌事实"
+    },
+    {
+      "command": "source save",
+      "category": "sources",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "保存我方信源"
+    },
+    {
+      "command": "source articles",
+      "category": "sources",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "site",
+        "q"
+      ],
+      "required_options": [],
+      "description": "查询登记文章"
+    },
+    {
+      "command": "source add-articles",
+      "category": "sources",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "批量登记文章"
+    },
+    {
+      "command": "source remove-article",
+      "category": "sources",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "content_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "移除登记文章"
+    },
+    {
+      "command": "source restore-article",
+      "category": "sources",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "url"
+      ],
+      "required_options": [],
+      "description": "恢复登记文章"
+    },
+    {
+      "command": "trial status",
+      "category": "trial",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看免费试测"
+    },
+    {
+      "command": "trial start",
+      "category": "trial",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "领取并开始免费试测"
+    },
+    {
+      "command": "export preview",
+      "category": "brand-and-export",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "预览品牌资料包"
+    },
+    {
+      "command": "publish list",
+      "category": "publish",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看发布记录"
+    },
+    {
+      "command": "publish badge",
+      "category": "publish",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看待处理数"
+    },
+    {
+      "command": "publish sources",
+      "category": "publish",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看发布平台"
+    },
+    {
+      "command": "publish docs",
+      "category": "publish",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "item-id"
+      ],
+      "required_options": [],
+      "description": "查询可发布文档"
+    },
+    {
+      "command": "publish show",
+      "category": "publish",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看文章发布详情"
+    },
+    {
+      "command": "publish citations",
+      "category": "publish",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [
+        "task-id"
+      ],
+      "required_options": [],
+      "description": "查看文章引用"
+    },
+    {
+      "command": "publish search-results",
+      "category": "publish",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [
+        "task-id"
+      ],
+      "required_options": [],
+      "description": "查看文章搜索结果"
+    },
+    {
+      "command": "publish create",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [
+        "file",
+        "request-id",
+        "sites",
+        "revision",
+        "item-id"
+      ],
+      "required_options": [],
+      "description": "创建发布批次"
+    },
+    {
+      "command": "publish add-link",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [
+        "file",
+        "request-id",
+        "url"
+      ],
+      "required_options": [],
+      "description": "登记已发布链接"
+    },
+    {
+      "command": "publish edit-link",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "task_id"
+      ],
+      "options": [
+        "file",
+        "url",
+        "action",
+        "expected-at",
+        "doc-id"
+      ],
+      "required_options": [],
+      "description": "更正或补充链接"
+    },
+    {
+      "command": "publish mark-rejected",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "task_id"
+      ],
+      "options": [
+        "file",
+        "reason",
+        "expected-at",
+        "doc-id"
+      ],
+      "required_options": [],
+      "description": "标记审核退回"
+    },
+    {
+      "command": "publish remove-task",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "task_id"
+      ],
+      "options": [
+        "expected-at",
+        "remove-own-source",
+        "doc-id"
+      ],
+      "required_options": [],
+      "description": "移除单条发布记录"
+    },
+    {
+      "command": "publish restore-task",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "task_id"
+      ],
+      "options": [
+        "file",
+        "removed-at"
+      ],
+      "required_options": [],
+      "description": "撤销单条移除"
+    },
+    {
+      "command": "publish clean",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [
+        "file",
+        "status",
+        "dry-run"
+      ],
+      "required_options": [],
+      "description": "清理未成功发布记录"
+    },
+    {
+      "command": "publish remove-article",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [
+        "version",
+        "remove-own-source"
+      ],
+      "required_options": [],
+      "description": "移除整篇发布记录"
+    },
+    {
+      "command": "publish stop",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "task_id"
+      ],
+      "options": [
+        "file",
+        "round",
+        "doc-id"
+      ],
+      "required_options": [],
+      "description": "停止发布"
+    },
+    {
+      "command": "publish retry",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "task_id"
+      ],
+      "options": [
+        "file",
+        "refresh",
+        "omit-images",
+        "expected-at"
+      ],
+      "required_options": [],
+      "description": "重试发布"
+    },
+    {
+      "command": "publish account-queued",
+      "category": "publish",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "site"
+      ],
+      "required_options": [],
+      "description": "查看账号排队数量"
+    },
+    {
+      "command": "publish account-disconnect",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "site"
+      ],
+      "required_options": [],
+      "description": "断开发布账号"
+    },
+    {
+      "command": "kb folder create",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "name",
+        "parent-id"
+      ],
+      "required_options": [],
+      "description": "创建文件夹"
+    },
+    {
+      "command": "kb folder rename",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "folder_id"
+      ],
+      "options": [
+        "file",
+        "name",
+        "parent-id",
+        "move"
+      ],
+      "required_options": [],
+      "description": "重命名或移动文件夹"
+    },
+    {
+      "command": "kb folder delete",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "folder_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "将文件夹移入回收站"
+    },
+    {
+      "command": "kb rename",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [
+        "file",
+        "title",
+        "stance"
+      ],
+      "required_options": [],
+      "description": "修改文档标题或口径"
+    },
+    {
+      "command": "kb versions",
+      "category": "kb-documents",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看历史版本列表"
+    },
+    {
+      "command": "kb version",
+      "category": "kb-documents",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "doc_id",
+        "version_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看指定版本"
+    },
+    {
+      "command": "kb restore",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [
+        "file",
+        "revision",
+        "version-id"
+      ],
+      "required_options": [],
+      "description": "恢复文档版本"
+    },
+    {
+      "command": "kb download",
+      "category": "kb-documents",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [
+        "inline",
+        "output"
+      ],
+      "required_options": [
+        "output"
+      ],
+      "description": "下载文档"
+    },
+    {
+      "command": "kb upload",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "folder_id"
+      ],
+      "options": [
+        "file"
+      ],
+      "required_options": [
+        "file"
+      ],
+      "description": "上传知识库文件"
+    },
+    {
+      "command": "kb raw list",
+      "category": "kb-documents",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看资料原件列表"
+    },
+    {
+      "command": "kb raw show",
+      "category": "kb-documents",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "raw_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看原件详情"
+    },
+    {
+      "command": "kb raw download",
+      "category": "kb-documents",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "raw_id"
+      ],
+      "options": [
+        "inline",
+        "output"
+      ],
+      "required_options": [
+        "output"
+      ],
+      "description": "下载原件"
+    },
+    {
+      "command": "kb raw trash",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "raw_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "将原件移入回收站"
+    },
+    {
+      "command": "kb trash list",
+      "category": "kb-documents",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看回收站"
+    },
+    {
+      "command": "kb trash restore",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "trash_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "恢复回收站内容"
+    },
+    {
+      "command": "kb guide log",
+      "category": "kb-guide",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看指南变更记录"
+    },
+    {
+      "command": "kb guide restore",
+      "category": "kb-guide",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "expected-revision",
+        "revision"
+      ],
+      "required_options": [],
+      "description": "恢复指南版本"
+    },
+    {
+      "command": "kb guide organize",
+      "category": "kb-guide",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "AI整理写作指南会消耗会员 Token，按实际用量计费。",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI整理写作指南"
+    },
+    {
+      "command": "kb guide try",
+      "category": "kb-guide",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "AI试写会消耗会员 Token，按实际用量计费。",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI试写"
+    },
+    {
+      "command": "kb polish",
+      "category": "kb-documents",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "AI润色改写会消耗会员 Token，按实际用量计费。",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI润色改写"
+    },
+    {
+      "command": "kb check-facts",
+      "category": "kb-documents",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "AI检查全文会消耗会员 Token，按实际用量计费。",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI检查全文"
+    },
+    {
+      "command": "kb cover generate",
+      "category": "kb-documents",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "AI生成封面会消耗会员 Token，按实际用量计费。",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "prompt",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI生成封面"
+    },
+    {
+      "command": "kb meta suggest",
+      "category": "kb-documents",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "AI补齐发布素材会消耗会员 Token，按实际用量计费。",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI补齐发布素材"
+    },
+    {
+      "command": "kb write status",
+      "category": "kb",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看写作状态"
+    },
+    {
+      "command": "kb write related",
+      "category": "kb",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "topic"
+      ],
+      "required_options": [],
+      "description": "查询相关资料"
+    },
+    {
+      "command": "kb write platforms",
+      "category": "kb",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "保存写作平台"
+    },
+    {
+      "command": "kb write plan",
+      "category": "kb",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "AI规划选题会消耗会员 Token，按实际用量计费。",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI规划选题"
+    },
+    {
+      "command": "kb write run",
+      "category": "kb",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "AI批量写稿会消耗会员 Token，按实际用量计费。",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI批量写稿"
+    },
+    {
+      "command": "kb write again",
+      "category": "kb",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "AI重新写稿会消耗会员 Token，按实际用量计费。",
+      "arguments": [
+        "doc_id"
+      ],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI重新写稿"
+    },
+    {
+      "command": "question draft-save",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "保存问题草稿"
+    },
+    {
+      "command": "question confirm",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "确认问题集"
+    },
+    {
+      "command": "question change",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "调整问题"
+    },
+    {
+      "command": "question history",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "before"
+      ],
+      "required_options": [],
+      "description": "查看问题历史"
+    },
+    {
+      "command": "question classify",
+      "category": "geo-insights",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "AI分类问题会消耗会员 Token，按实际用量计费。",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI分类问题"
+    },
+    {
+      "command": "question generate-status",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "kind"
+      ],
+      "required_options": [],
+      "description": "查看问题生成进度"
+    },
+    {
+      "command": "question generate",
+      "category": "geo-insights",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "AI联网生成问题会消耗会员 Token，按实际用量计费。",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "kind",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI联网生成问题"
+    },
+    {
+      "command": "question generate-apply",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "job_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "应用问题草稿"
+    },
+    {
+      "command": "helper status",
+      "category": "helper",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看助手状态"
+    },
+    {
+      "command": "helper revoke",
+      "category": "helper",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "collector_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "撤销助手配对"
+    },
+    {
+      "command": "helper trial",
+      "category": "helper",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "发起助手试跑"
+    },
+    {
+      "command": "helper trial-answer",
+      "category": "helper",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "job_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看试跑回答"
+    },
+    {
+      "command": "monitor source-platforms",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "scope",
+        "comparable"
+      ],
+      "required_options": [],
+      "description": "查看信源平台分布"
+    },
+    {
+      "command": "monitor state",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看监测状态"
+    },
+    {
+      "command": "monitor account-bind",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "绑定监测账号"
+    },
+    {
+      "command": "monitor run",
+      "category": "geo-insights",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "发起网页监测并由AI判定会消耗会员 Token，按实际用量计费。",
+      "arguments": [],
+      "options": [
+        "file",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "发起网页监测并由AI判定"
+    },
+    {
+      "command": "monitor pause",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "round_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "暂停监测"
+    },
+    {
+      "command": "monitor resume",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "round_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "恢复监测"
+    },
+    {
+      "command": "monitor jobs",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "round_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看轮次任务"
+    },
+    {
+      "command": "monitor job-answer",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "job_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看任务回答"
+    },
+    {
+      "command": "monitor answer show",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "answer_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看回答详情"
+    },
+    {
+      "command": "monitor answer archive",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "answer_id"
+      ],
+      "options": [
+        "output"
+      ],
+      "required_options": [
+        "output"
+      ],
+      "description": "下载回答存档"
+    },
+    {
+      "command": "monitor answer image-ticket",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "answer_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "获取回答图片凭据"
+    },
+    {
+      "command": "monitor image-usage",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看图片用量"
+    },
+    {
+      "command": "monitor schedule",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "设置监测计划"
+    },
+    {
+      "command": "analysis diagnosis",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "scope",
+        "report-day"
+      ],
+      "required_options": [],
+      "description": "查看回答诊断"
+    },
+    {
+      "command": "analysis decision",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "提交诊断意见"
+    },
+    {
+      "command": "review list",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "scope"
+      ],
+      "required_options": [],
+      "description": "查看复核清单"
+    },
+    {
+      "command": "review submit",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "answer_id"
+      ],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "提交单条复核"
+    },
+    {
+      "command": "review batch",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "批量提交复核"
+    },
+    {
+      "command": "review rule",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "answer_id"
+      ],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "保存复核规则"
+    },
+    {
+      "command": "monitor answer rejudge",
+      "category": "geo-insights",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "AI重新判定回答会消耗会员 Token，按实际用量计费。",
+      "arguments": [
+        "answer_id"
+      ],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI重新判定回答"
+    },
+    {
+      "command": "analysis job",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "job_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看分析任务"
+    },
+    {
+      "command": "diagnosis progress",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看诊断进度"
+    },
+    {
+      "command": "diagnosis estimate",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "kind",
+        "mode",
+        "scope",
+        "checks",
+        "question-ids",
+        "providers",
+        "run-id"
+      ],
+      "required_options": [],
+      "description": "预估诊断用量"
+    },
+    {
+      "command": "diagnosis answer-estimate",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "预估接口回答用量"
+    },
+    {
+      "command": "diagnosis run",
+      "category": "geo-insights",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "发起AI诊断会消耗会员 Token，按实际用量计费。",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "kind",
+        "mode",
+        "scope",
+        "checks",
+        "question-ids",
+        "providers",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "发起AI诊断"
+    },
+    {
+      "command": "diagnosis resume",
+      "category": "geo-insights",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "续跑官网诊断会消耗会员 Token，按实际用量计费。",
+      "arguments": [
+        "run_id"
+      ],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "续跑官网诊断"
+    },
+    {
+      "command": "diagnosis run-detail",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "run_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看诊断任务"
+    },
+    {
+      "command": "diagnosis run-answers",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "run_id"
+      ],
+      "options": [
+        "question-id",
+        "ids"
+      ],
+      "required_options": [],
+      "description": "查看诊断回答"
+    },
+    {
+      "command": "diagnosis misjudge",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "run_id"
+      ],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "标记误判"
+    },
+    {
+      "command": "diagnosis correct",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "run_id"
+      ],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "提交诊断更正"
+    },
+    {
+      "command": "optimization show",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "item_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看优化事项详情"
+    },
+    {
+      "command": "optimization create",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "title"
+      ],
+      "required_options": [],
+      "description": "新增优化事项"
+    },
+    {
+      "command": "optimization action",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "item_id"
+      ],
+      "options": [
+        "file",
+        "action"
+      ],
+      "required_options": [],
+      "description": "更新优化状态"
+    },
+    {
+      "command": "optimization links",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "item_id"
+      ],
+      "options": [
+        "file"
+      ],
+      "required_options": [],
+      "description": "更新关联链接"
+    },
+    {
+      "command": "optimization offsite",
+      "category": "geo-insights",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "发起站外分析会消耗会员 Token，按实际用量计费。",
+      "arguments": [
+        "item_id"
+      ],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "发起站外分析"
+    },
+    {
+      "command": "optimization recheck",
+      "category": "geo-insights",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "发起官网复检会消耗会员 Token，按实际用量计费。",
+      "arguments": [
+        "item_id"
+      ],
+      "options": [
+        "file",
+        "request-id",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "发起官网复检"
+    },
+    {
+      "command": "report answer",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "report_id",
+        "answer_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看报告原话"
+    },
+    {
+      "command": "report create",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "kind",
+        "report-day"
+      ],
+      "required_options": [],
+      "description": "生成报告"
+    },
+    {
+      "command": "report revise",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "report_id"
+      ],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "修订报告"
+    },
+    {
+      "command": "report finish-archives",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "report_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "完成归档"
+    },
+    {
+      "command": "report export",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "report_id"
+      ],
+      "options": [
+        "output"
+      ],
+      "required_options": [
+        "output"
+      ],
+      "description": "导出报告"
+    },
+    {
+      "command": "report share status",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "report_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看分享状态"
+    },
+    {
+      "command": "report share set",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "report_id"
+      ],
+      "options": [
+        "file",
+        "days",
+        "password",
+        "show-source"
+      ],
+      "required_options": [],
+      "description": "设置报告分享"
+    },
+    {
+      "command": "report share stop",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "report_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "停止报告分享"
     }
   ]
 }

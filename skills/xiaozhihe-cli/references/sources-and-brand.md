@@ -4,13 +4,15 @@
 
 ## 核对品牌资料
 
-`xzh brand profile --brand <品牌编号> --json` 返回当前品牌资料和已确认事实。核对名称、官网、事实的具体表述及已有依据。对没有记录的事实保留“待补充”，将存疑的说法交给用户核实。资料和已确认事实只读；不能代为确认新事实。
+`xzh brand profile --brand <品牌编号> --json` 返回当前品牌资料和已确认事实。以 `confirmed_facts` 为引用依据，核对名称、官网、事实的具体表述及已有依据。对没有记录的事实保留“待补充”，将存疑的说法交给用户核实。用户核对后才可用 `brand facts push -f facts.json` 保存。将本次读取的 `facts_revision` 填入 `expected_revision`，同时提交完整的 payload 和本次 request_id。不能代为确认新事实。
+
+用 `brand material upload -f 资料.pdf` 提取文字，`brand facts organize -f organize.json --estimate` 先查费用，按总入口要求单次确认。用 `brand facts organize-status` 查看候选结果。批量登记用 `source add-articles -f links.json`，文件含 urls 数组。
 
 写品牌介绍时可同时读取品牌资料和写作指南。先确定哪些句子有事实依据，再按用户指示改稿。品牌知识库文章的修改不能代替品牌事实确认。
 
 ## 查询或登记公开文章
 
-1. 运行 `xzh source list --brand <品牌编号> --json` 查看已登记的官网、账号和公开文章。核对返回的标题、平台与网址，避免重复登记。
+1. 运行 `xzh source list --brand <品牌编号> --json` 查看已登记的官网、账号和公开文章。核对返回的标题、平台与网址，避免重复登记。更新官网和账号时用 `source save -f sources.json`，将 `sources_revision` 填入 `expected_revision`，在 payload 中保留完整的 url 和 accounts。版本冲突时先重新核对，禁止用新版本号强行覆盖。
 2. 用户已指明要登记时，确认拿到的是读者可以打开的公开文章链接；草稿编辑页、预览、后台地址和本地文件需要换成公开链接。登记操作不会代用户发稿。
 3. 执行 `xzh source add-article --brand <品牌编号> --url "<公开文章网址>" --title "文章标题" --json`。平台可由网址识别；需要显式传 `--platform` 时用实际平台名。
 4. 按 `added`、`skipped`、`rejected` 逐项核对。交付实际文章链接与登记结果；重复时告知已存在，拒绝时说明要补哪个有效网址。已登记数量取实际回执 `total`。

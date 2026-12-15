@@ -61,12 +61,18 @@ xzh kb pull <文档编号> --brand <品牌编号> -o article.md --with-images --
 ```sh
 xzh kb create --brand <品牌编号> --folder <文件夹编号> -f article.md --stance full --json
 xzh kb push article.md --stance strict --json
-xzh kb audit <文档编号> --brand <品牌编号> --stance strict --prompt "读者能从正文得到什么答案？" --json
-xzh kb rewrite <文档编号> --brand <品牌编号> --stance strict --prompt "按建议补清操作步骤" --json
-xzh kb rewrite <文档编号> --brand <品牌编号> --stance strict --save-as "如何核对资料来源" --json
+xzh kb audit --estimate <文档编号> --brand <品牌编号> --stance strict --prompt "读者能从正文得到什么答案？" --json
+xzh kb rewrite --estimate <文档编号> --brand <品牌编号> --stance strict --prompt "按建议补清操作步骤" --json
+xzh kb rewrite --estimate <文档编号> --brand <品牌编号> --stance strict --save-as "如何核对资料来源" --json
 xzh publish check <文档编号> --brand <品牌编号> --sites csdn.net,zhihu.com --json
 ```
 
-审稿只读正文，回复含主问题覆盖、修改建议、建议标题与风险原句。追问或按上轮建议改稿时，把最近最多 12 条消息写为 JSON 数组（每条含 `role` 与 `content`），用 `--history 文件.json` 传入。审稿和改写均使用会员 Token。原地改写返回改前版本编号，网页可撤销；另存会把新稿放在原文件夹，两种结果均待核对。调用方重试同一改写时复用同一 `--request-id`、`--revision` 和参数。
+以上示例仅预览费用。先展示费用、余额和预估并获本轮明确确认，才能按总入口规则执行一次。审稿只读正文，回复含主问题覆盖、修改建议、建议标题与风险原句。追问或按上轮建议改稿时，把最近最多 12 条消息写为 JSON 数组（每条含 `role` 与 `content`），用 `--history 文件.json` 传入。审稿和改写均使用会员 Token。原地改写返回改前版本编号，网页可撤销；另存会把新稿放在原文件夹，两种结果均待核对。调用方重试同一改写时复用同一 `--request-id`、`--revision` 和参数。
 
 发布预检不消耗 Token。省略 `--sites` 会返回全部平台，结果列出高危和留意原句，以及平台是否支持外链、是否默认保留。实际发稿由用户在网页流程中发起。
+
+## 文件和写作任务
+
+用 `kb folder create --name 资料` 创建文件夹，`kb upload <文件夹编号> -f 原稿.md` 上传文件。用 `kb versions <文档编号>` 核对历史版本，恢复须带当前版本。用 `kb trash list` 查回收站，`kb trash restore <回收站编号>` 恢复。禁止永久删除。
+
+用 `kb write status` 查看写作状态。整理指南、试写、选题、批量写稿、重新写稿、润色、检查全文、生成封面和补齐素材均需分别预览并确认费用。写入结构化内容用 `-f` 读取 JSON 对象。核对稿件前保留原稿和依据。

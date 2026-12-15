@@ -7,10 +7,18 @@
 
 ---
 
+## [0.6.0] - 2026-12-14
+
+- 技能包 `0.6.0`，最低兼容客户端 `0.3.0`。[官网 SHA-256 校验文件](https://www.xiaozhihe.com/cli/releases/0.6.0/checksums.txt)
+- [命令手册](docs/commands.md)从 36 条扩展到 179 条，涵盖品牌、知识库、多平台发布、监测、诊断、优化、报告、会员用量与工单。
+- 新增发布清理预览 `--dry-run`。20 条收费 AI 命令提供 `--estimate` 和单次确认开关 `--confirm-token-cost`。
+- 新增[发布与运营专题](skills/xiaozhihe-cli/references/publish-and-ops.md)，说明如何核对队列、控制监测和管理报告分享。
+
+---
+
 ## [0.5.0] - 2026-12-13
 
 - **技能包版本**：`0.5.0` · **最低兼容版本**：`0.3.0`
-- **官方校验文件**：[`checksums.txt`](https://www.xiaozhihe.com/cli/releases/0.5.0/checksums.txt)
 
 ### 新增与变更
 

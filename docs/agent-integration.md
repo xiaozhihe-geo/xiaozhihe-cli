@@ -15,6 +15,7 @@ skills/xiaozhihe-cli/
     ├── auth-and-setup.md         # 安装路径兜底、浏览器授权、401/403/426 排障、xzh upgrade 升级
     ├── kb-workflow.md            # 知识库拉取/改稿/核对/回收站、图文封面、409 三步合并、写作尺度/审稿/预检
     ├── insights-and-geo.md       # 监测概览/原话、问题集、三项诊断、优化事项、历史报告与 P0/P1/P2 口径解读
+    ├── publish-and-ops.md        # 发布队列、监测控制、诊断、报告分享、用量和工单
     └── sources-and-brand.md      # 品牌资料与已确认事实、公开文章信源登记、品牌资料包离线导出
 ```
 
@@ -54,7 +55,8 @@ skills/xiaozhihe-cli/
    - 严禁擅改 YAML 头中的 `workspace_id`、`doc_id`、`revision`、`kind`。
    - `kind: pdf` 为提取只读文档，不可原地推送，需用 `kb create` 另存为新文章。
    - 完整保留依据 `[1]`（与文件头 `refs` 对应）、事实空缺占位 `【待补充：…】`（无用户提供新事实时不删除不编造）以及知识库图片标记 `![说明](kbimg:uuid)`。
-5. **5 类必须人工确认的停顿点（Human-in-the-Loop）**：
+5. **6 类必须人工确认的停顿点（Human-in-the-Loop）**：
+   - 收费 AI 任务先用 `--estimate` 向用户展示余额、预估及收费说明。仅在用户明确同意本次操作后换用 `--confirm-token-cost`，重试或续跑须重新确认。
    - 首次连接或授权失效需要本机浏览器确认；
    - 多个品牌均可能为目标，需要用户指定；
    - 执行 `kb trash`、`kb review`、`kb guide push` 或大幅改写已核对稿件前；
