@@ -1,5 +1,5 @@
 {
-  "_notice": "以下全部为虚构品牌「清风茶具」与占位编号构造的脱敏 JSON 结构示例，用于说明 xzh 0.6.0 的 --json 输出形态。",
+  "_notice": "以下为 xzh 0.6.0 的 --json 回执示例，使用虚构品牌「清风茶具」和占位编号。改稿成功的回执仅摘录部分字段。",
   "me_success_exit_0": {
     "data": {
       "user_id": "00000000-0000-4000-8000-000000000001",
@@ -24,7 +24,7 @@
       "kind": "doc",
       "revision": 4,
       "stance": "restrained",
-      "review": "reviewed",
+      "review": "done",
       "web_url": "https://www.xiaozhihe.com/app/brand?brand=00000000-0000-4000-8000-000000000010&doc=00000000-0000-4000-8000-000000000021"
     },
     "meta": {
@@ -52,8 +52,8 @@
   "rate_limited_exit_6": {
     "error": {
       "code": "RATE_LIMITED",
-      "message": "请求过于频繁，请稍后重试",
-      "retry_after": 30,
+      "message": "操作过于频繁，请稍后重试",
+      "retry_after": "30",
       "request_id": "00000000-0000-4000-8000-000000000904"
     },
     "meta": {

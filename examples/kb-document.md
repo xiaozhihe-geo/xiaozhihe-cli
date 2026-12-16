@@ -6,14 +6,18 @@ folder_id: 00000000-0000-4000-8000-000000000031
 title: 清风茶具耐热玻璃公道杯选购指南
 revision: 3
 stance: restrained
-review: reviewed
+review: done
 publish_meta:
   summary: 说明耐热玻璃公道杯在材质、壁厚、出水断水与容量匹配上的核对要点。
+  cover_mode: image
   cover_image_id: 00000000-0000-4000-8000-000000000100
 refs:
-  - id: 1
+  - n: 1
+    kind: brand
     title: 清风茶具品牌已确认事实表（示例）
     url: https://qingfeng.example.com/about
+    site: 清风茶具
+    date: "2026-12-14"
 ---
 
 # 清风茶具耐热玻璃公道杯选购指南
