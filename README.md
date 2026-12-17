@@ -46,6 +46,8 @@
 
 终端与授权浏览器需在同一台电脑上，且需拥有小纸鹤 GEO 账号（可先前往 [官网注册并体验免费试测](https://www.xiaozhihe.com/signup)）。
 
+如需在运行前核对下载文件，请查看[安装文件与程序的 SHA-256 校验指南](docs/verify-installation.md)。
+
 ### 方式一：直接交给你的 AI Agent 执行（推荐）
 
 将下面这句话发给支持终端执行与技能加载的本机 AI Agent：
