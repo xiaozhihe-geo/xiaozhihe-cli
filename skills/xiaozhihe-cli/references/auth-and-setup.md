@@ -4,6 +4,8 @@
 
 先用 `xzh version --json`。找不到时，macOS 或 Linux 用 `"$HOME/.local/bin/xzh" version --json`，Windows PowerShell 用 `& "$env:USERPROFILE\.local\bin\xzh.exe" version --json`。下文的命令均可换成这个完整路径。两处都没有程序时，使用小纸鹤控制台「连接 Agent」给出的该站点官方安装说明。
 
+安装和升级会自动核对官网提供的 SHA-256 文件摘要。需要独立核验时，请对照小纸鹤 GitHub 或 Gitee 官方仓库的 `docs/verify-installation.md` 和同版本校验清单，若不一致请停止操作。
+
 技能主目录是 `~/.agents/skills/xiaozhihe-cli/`。安装器只挂载本机已存在的 WorkBuddy、千问办公、Claude Code、Codex、Cursor 根目录。发现同名自建技能时保留原文件并返回提醒。豆包办公等客户端请查本端支持的技能导入方式，将完整目录导入并开启新对话。
 
 ## 连接当前组织
@@ -29,4 +31,4 @@
 | 426 / 退出 7 | 说明当前设备版本已停止兼容。获得用户同意后运行 `xzh upgrade --json`，核对原连接并继续原任务 |
 | 校验失败或已有自定义技能 | 停止替换，说明报错的文件或目录；由用户决定如何保留自定义内容 |
 
-日常业务回执中的 `meta.update_available` 是可选提醒。先完成当前可用的业务，再简短提示新版。如果用户所需功能只在新版提供，说明原因并征得同意后更新。
+每次新对话首次使用时，按主技能核对本机版本和连接。任何命令返回 `meta.update_available` 时，必须在下一条回复中提醒用户一次。工具按程序和技能包版本组合去重，同一版本 24 小时内不重复，换版后下次联网收到新提醒就要转告。只出现 `latest_version` 时不重复提醒。若所需功能只在新版提供，说明原因并征得同意后更新。

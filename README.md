@@ -11,7 +11,7 @@
 
   <p>
     让外部 AI Agent 与命令行终端通过 OAuth 2.1 安全协同操作小纸鹤 GEO 控制台能力。<br />
-    <sub>Official CLI docs, public command schema, and standard Agent Skill for <strong>XiaoZhiHe GEO</strong> (v0.6.0).</sub>
+    <sub>Official CLI docs, public command schema, and standard Agent Skill for <strong>XiaoZhiHe GEO</strong> (v0.7.4).</sub>
   </p>
 
   <p>
@@ -32,8 +32,8 @@
 
 本仓库是小纸鹤 GEO 的**官方公开文档与 Agent 技能仓库**，用于托管：
 
-- 标准化的多文件 Agent Skill（[`skills/xiaozhihe-cli/`](skills/xiaozhihe-cli/)，当前版本 **`0.6.0`**）；
-- 官方命令行工具 **`xzh`** 的安装、OAuth 2.1 授权、179 条命令参考与安全边界说明（[`docs/`](docs/)）；
+- 标准化的多文件 Agent Skill（[`skills/xiaozhihe-cli/`](skills/xiaozhihe-cli/)，当前版本 **`0.7.4`**）；
+- 官方命令行工具 **`xzh`** 的安装、OAuth 2.1 授权、197 条命令参考与安全边界说明（[`docs/`](docs/)）；
 - 机器可读的脱敏命令清单（[`schema/commands.json`](schema/commands.json)）与虚构品牌协同示例（[`examples/`](examples/)）。
 
 > **English Summary**: `xiaozhihe-cli` is the official public documentation and Agent Skill repository for **XiaoZhiHe GEO** (`xzh` CLI). It enables external AI agents and terminal users to securely connect to an authorized XiaoZhiHe GEO workspace via **OAuth 2.1 (PKCE S256)**—reading monitoring & diagnostic insights, editing brand knowledge-base articles with optimistic locking, running pre-publish risk checks, exporting brand packs, and registering public citation sources. Precompiled binaries and installation scripts are distributed exclusively from `https://www.xiaozhihe.com/cli/install.md` (and `latest.json`).
@@ -88,20 +88,23 @@ xzh brand list --json
 
 ---
 
-## 已开放能力与严守边界（v0.6.0）
+## 已开放能力与严守边界（v0.7.4）
 
 `xzh` 实时继承当前账号在目标组织中的角色权限与品牌访问范围（只读成员仅可查询，已归档品牌只读）。
 
 | 业务领域 | 开放级别 | 核心能力与代表命令 |
 |---|---|---|
 | **品牌知识库与图文** | 读写（只读成员仅读） | 目录树 `kb tree`、搜索 `kb search`、带图拉取 `kb pull --with-images`、新建 `kb create`、带版本号改稿 `kb push`、核对 `kb review`、移动 `kb move`、移入 30 天回收站 `kb trash`、图库维护 `kb image`、AI 写作指南 `kb guide get/push` |
-| **写作口径、审稿与预检** | 审稿/改写消耗会员 Token；预检免费 | 三档写作尺度（`full` / `restrained` / `strict`）、对话审稿 `kb audit`、原地改写或另存 `kb rewrite`、按平台发布预检 `publish check` |
+| **写作口径、审稿与预检** | 云端审稿、改写按量计费，规则检查免费 | 按品牌规范检查 `kb lint`、三档写作尺度（`full` / `restrained` / `strict`）、对话审稿 `kb audit`、原地改写或另存 `kb rewrite`、按平台发布预检 `publish check` |
 | **品牌资料、导出与信源** | 按权限读写 | 读取品牌资料 `brand profile`、保存官网与账号 `source save`、批量登记文章 `source add-articles`、导出资料包 `export` |
-| **多平台发布** | 预检、入队和管理 | `publish create` 提交任务给在线 Chrome 助手。先用 `publish show` 核对回执，清理前用 `publish clean` 加 `--dry-run` 预览。入队不代表已公开 |
+| **多平台发布** | 预检、入队和管理 | `publish create` 提交任务给在线 Chrome 助手。先用 `publish show` 核对回执，清理前用 `publish clean` 加 `--dry-run` 预览。公众号由本人保存草稿或发表 |
+| **视频发布** | 准备清单与管理记录 | `publish video-prepare` 最多准备五站清单。本人在浏览器选择原片并确认上传，在各站发表后凭作品链接登记 |
 | **监测、诊断与优化** | 按权限查询和操作 | 查看问题集 `question list`、监测状态 `monitor state` 和诊断进度 `diagnosis progress`，查看和处理优化事项 `optimization action` |
 | **报告、用量与工单** | 按权限操作 | 创建报告 `report create`、导出 `report export`、查看用量 `billing usage`、查询工单 `support list` |
 
-**收费前先确认。** 20 条 AI 命令在清单中标有 `paid_token: true`。先加 `--estimate --json` 查看余额与预估，向用户说明费用。仅在用户明确同意本次任务后，才将预估开关换成 `--confirm-token-cost` 执行一次。重试或续跑需要重新确认。修改密码、成员权限、会员付款和浏览器配对仍在网页完成。
+**先看谁执行、是否收费。** Agent 可用 `brand guidelines` 读取规范和已确认事实，自行整理、写稿和核查。23 条可能消耗会员 Token 的命令标有 `paid_token: true`。先加 `--estimate --json`，只有 `data.execution_plan.requires_token_confirmation` 明确为 `false` 时，才可按授权直接执行。其他情况先说明余额、预估和费用，用户同意后将预估开关换成 `--confirm-token-cost` 执行一次。收费任务重试或续跑须重新确认。
+
+试点账号可由当前 Agent 分步处理部分监测、诊断和优化任务。官方搜索或提问仍可能收费，Agent 自身的模型或工具也可能另计费。详见[执行方案与分步推理](docs/agent-integration.md)。修改密码、成员权限、会员付款和浏览器配对仍在网页完成。
 
 ---
 
@@ -114,7 +117,7 @@ xzh brand list --json
 3. **发布前风险预检与公开信源登记**：执行 `publish check` 提前识别目标平台的风险表述与外链规则；本人公开发表文章后，再通过 `source add-article` 登记公开网址进入我方信源。
 4. **品牌资料包离线导出**：执行 `xzh export -o ./brand-pack --with-geo` 将品牌已确认事实、写作指南、生效文档、我方信源与近期监测摘要整理为本地目录或 ZIP 留档。
 
-完整命令清单见 **[179 条命令参考](docs/commands.md)**，端到端示例与脱敏回执见 **[示例目录](examples/)**。
+完整命令清单见 **[197 条命令参考](docs/commands.md)**，端到端示例与脱敏回执见 **[示例目录](examples/)**。
 
 ---
 
@@ -124,7 +127,7 @@ xzh brand list --json
 |---|---|
 | [`skills/xiaozhihe-cli/`](skills/xiaozhihe-cli/) | 遵循开放 Agent Skills 规范的官方技能包（`SKILL.md` 总路由 + `references/` 5 份按需专题） |
 | [`docs/install-and-auth.md`](docs/install-and-auth.md) | 安装脚本校验、5 家客户端自动挂载、私有沙箱兜底、OAuth 授权与 `xzh upgrade` 同步升级 |
-| [`docs/commands.md`](docs/commands.md) | 全部 179 条命令的分组说明、全局参数、分页规则、写作尺度与退出码 `0–7` |
+| [`docs/commands.md`](docs/commands.md) | 全部 197 条命令的分组说明、全局参数、分页规则、写作尺度与退出码 `0–7` |
 | [`docs/security-and-boundaries.md`](docs/security-and-boundaries.md) | OAuth 2.1（PKCE S256）、系统钥匙串、刷新令牌轮换、乐观锁、外链图校验与权限隔离说明 |
 | [`docs/agent-integration.md`](docs/agent-integration.md) | 面向外部 AI Agent 与开发者的接入规范、渐进式披露、6 类人工确认点与并发/串行纪律 |
 | [`schema/commands.json`](schema/commands.json) | 机器可读的脱敏命令契约（不含内部接口路径） |

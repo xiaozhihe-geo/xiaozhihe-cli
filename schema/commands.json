@@ -1,9 +1,9 @@
 {
   "cli": "xzh",
-  "version": "0.6.0",
-  "skill_version": "0.6.0",
+  "version": "0.7.4",
+  "skill_version": "0.7.4",
   "min_version": "0.3.0",
-  "released_at": "2026-12-14T00:00:00Z",
+  "released_at": "2026-12-21T00:00:00Z",
   "official_docs_url": "https://www.xiaozhihe.com/cli/docs",
   "install_instructions_url": "https://www.xiaozhihe.com/cli/install.md",
   "latest_manifest_url": "https://www.xiaozhihe.com/cli/latest.json",
@@ -14,12 +14,20 @@
     "-o": "--output 的简写（指定本地输出文件或目录）"
   },
   "option_types": {
+    "account-id": "视频平台的连接编号",
     "action": "操作类型",
+    "answer-run-id": "接口回答诊断的轮次编号",
+    "attempt": "本次视频任务的轮次，从 1 开始",
     "before": "历史版本上界",
     "brand": "品牌编号或团队审计筛选",
     "category": "品类",
     "check": "开关：仅检查新版本，不修改本机安装",
     "checks": "检查项，逗号分隔",
+    "cloud": "本次要求使用小纸鹤云端，不改变以后偏好",
+    "collection-key": "已核对的合集或系列编号，不填网址",
+    "collection-name": "目标视频合集名称，哔哩哔哩填写系列名",
+    "collector-id": "已连接当前品牌的浏览器助手编号",
+    "command": "待预估命令全名，用引号包住",
     "comparable": "仅可比样本",
     "confirm-token-cost": "取得本轮用户明确确认后执行单次收费任务",
     "cover": "封面本地图片文件或公开 HTTP(S) 图片网址",
@@ -29,6 +37,7 @@
     "doc-id": "发布文档编号",
     "dry-run": "仅预览清理范围",
     "end": "截止日期",
+    "episode": "目标集号，1 至 9999",
     "estimate": "只读查询余额和预估，不执行任务",
     "expected-at": "发布记录更新时间",
     "expected-revision": "当前版本",
@@ -52,6 +61,7 @@
     "move": "移动文件夹",
     "name": "名称",
     "note": "修改原因说明，最多 200 字",
+    "observed-episode": "平台实际显示的集号，未知请省略",
     "offset": "分页偏移量，非负整数",
     "omit-images": "重试时忽略图片",
     "output": "本地输出文件或目录路径",
@@ -71,19 +81,21 @@
     "removed-at": "单条移除回执时间",
     "report-day": "报告日期",
     "request-id": "幂等提交 UUID",
+    "resume": "急停解除且重新获准后，明确恢复本连接的原任务",
     "review-only": "仅待复核",
     "revision": "正整数文档版本号（缺省时先读取当前文档版本）",
     "round": "任务轮次",
-    "run-id": "诊断编号",
+    "run-id": "原诊断编号",
     "save-as": "在原文件夹另存的新稿标题",
     "scope": "分析或诊断范围",
     "show-source": "报告显示来源，true或false",
     "site": "平台域名",
     "sites": "逗号分隔的目标平台域名或平台代号",
+    "source": "报告数据来源，web 为网页，api 为接口",
     "stance": "写作尺度：full（宽松）、restrained（标准）或 strict（严格）",
     "state": "工单状态",
     "status": "品牌状态或清理状态列表",
-    "task-id": "发布任务编号",
+    "task-id": "轮次、重判、诊断或优化任务编号",
     "title": "文章标题",
     "topic": "选题",
     "url": "公开可访问的文章网址",
@@ -635,10 +647,24 @@
       "options": [
         "offset",
         "limit",
-        "kind"
+        "kind",
+        "source",
+        "answer-run-id"
       ],
       "required_options": [],
       "description": "查看历史报告"
+    },
+    {
+      "command": "report pending-api",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看待生成的接口诊断报告"
     },
     {
       "command": "report show",
@@ -1529,6 +1555,139 @@
       "description": "断开发布账号"
     },
     {
+      "command": "publish video-list",
+      "category": "publish",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "offset",
+        "state",
+        "q"
+      ],
+      "required_options": [],
+      "description": "查看视频平台、账号及发布记录"
+    },
+    {
+      "command": "publish video-show",
+      "category": "publish",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "batch_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看视频发布详情"
+    },
+    {
+      "command": "publish video-prepare",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [
+        "file"
+      ],
+      "description": "按核对后的文案和文件信息建立视频记录，最多五站，须在浏览器选择原片"
+    },
+    {
+      "command": "publish video-action",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "task_id"
+      ],
+      "options": [
+        "action",
+        "attempt",
+        "status",
+        "url",
+        "collector-id",
+        "expected-revision",
+        "collection-name",
+        "collection-key",
+        "episode",
+        "observed-episode",
+        "expected-at"
+      ],
+      "required_options": [
+        "action",
+        "status",
+        "attempt"
+      ],
+      "description": "登记或更正作品链接、管理合集，五站均须有链接才算发布成功"
+    },
+    {
+      "command": "publish video-remove-batch",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "batch_id"
+      ],
+      "options": [
+        "version",
+        "remove-own-source"
+      ],
+      "required_options": [
+        "version"
+      ],
+      "description": "移除整批视频发布记录，默认保留我方信源"
+    },
+    {
+      "command": "publish video-remove-task",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "task_id"
+      ],
+      "options": [
+        "expected-at",
+        "remove-own-source"
+      ],
+      "required_options": [
+        "expected-at"
+      ],
+      "description": "移除单站视频发布记录，默认保留我方信源"
+    },
+    {
+      "command": "publish video-disconnect",
+      "category": "publish",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "platform",
+        "account-id"
+      ],
+      "required_options": [
+        "platform",
+        "account-id"
+      ],
+      "description": "断开指定视频账号，不影响文章"
+    },
+    {
       "command": "kb folder create",
       "category": "kb-documents",
       "access": "write",
@@ -1864,6 +2023,24 @@
       ],
       "required_options": [],
       "description": "AI检查全文"
+    },
+    {
+      "command": "kb cover idea",
+      "category": "kb-documents",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "成功生成新创意按实际用量扣减会员 Token，失败不扣。生成封面另计。",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id",
+        "title",
+        "confirm-token-cost",
+        "estimate"
+      ],
+      "required_options": [],
+      "description": "AI构思封面画面描述"
     },
     {
       "command": "kb cover generate",
@@ -2217,12 +2394,13 @@
       "access": "write-token",
       "brand_scoped": true,
       "paid_token": true,
-      "cost_notice": "发起网页监测并由AI判定会消耗会员 Token，按实际用量计费。",
+      "cost_notice": "云端推理消耗会员 Token，试点由 Agent 推理时不扣小纸鹤 Token。",
       "arguments": [],
       "options": [
         "file",
         "confirm-token-cost",
-        "estimate"
+        "estimate",
+        "cloud"
       ],
       "required_options": [],
       "description": "发起网页监测并由AI判定"
@@ -2371,6 +2549,18 @@
       "description": "查看回答诊断"
     },
     {
+      "command": "analysis diagnosis-links",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看诊断关联的优化事项"
+    },
+    {
       "command": "analysis decision",
       "category": "geo-insights",
       "access": "write",
@@ -2450,7 +2640,7 @@
       "access": "write-token",
       "brand_scoped": true,
       "paid_token": true,
-      "cost_notice": "AI重新判定回答会消耗会员 Token，按实际用量计费。",
+      "cost_notice": "云端推理消耗会员 Token，试点由 Agent 推理时不扣小纸鹤 Token。",
       "arguments": [
         "answer_id"
       ],
@@ -2458,7 +2648,8 @@
         "file",
         "request-id",
         "confirm-token-cost",
-        "estimate"
+        "estimate",
+        "cloud"
       ],
       "required_options": [],
       "description": "AI重新判定回答"
@@ -2527,7 +2718,7 @@
       "access": "write-token",
       "brand_scoped": true,
       "paid_token": true,
-      "cost_notice": "发起AI诊断会消耗会员 Token，按实际用量计费。",
+      "cost_notice": "云端推理消耗会员 Token。试点由 Agent 判断，官方搜索与提问仍按实际用量计费。",
       "arguments": [],
       "options": [
         "file",
@@ -2539,7 +2730,8 @@
         "question-ids",
         "providers",
         "confirm-token-cost",
-        "estimate"
+        "estimate",
+        "cloud"
       ],
       "required_options": [],
       "description": "发起AI诊断"
@@ -2697,7 +2889,7 @@
       "access": "write-token",
       "brand_scoped": true,
       "paid_token": true,
-      "cost_notice": "发起站外分析会消耗会员 Token，按实际用量计费。",
+      "cost_notice": "云端推理消耗会员 Token，试点由 Agent 推理时不扣小纸鹤 Token。",
       "arguments": [
         "item_id"
       ],
@@ -2705,7 +2897,8 @@
         "file",
         "request-id",
         "confirm-token-cost",
-        "estimate"
+        "estimate",
+        "cloud"
       ],
       "required_options": [],
       "description": "发起站外分析"
@@ -2716,7 +2909,7 @@
       "access": "write-token",
       "brand_scoped": true,
       "paid_token": true,
-      "cost_notice": "发起官网复检会消耗会员 Token，按实际用量计费。",
+      "cost_notice": "云端推理消耗会员 Token，试点由 Agent 推理时不扣小纸鹤 Token。",
       "arguments": [
         "item_id"
       ],
@@ -2724,7 +2917,8 @@
         "file",
         "request-id",
         "confirm-token-cost",
-        "estimate"
+        "estimate",
+        "cloud"
       ],
       "required_options": [],
       "description": "发起官网复检"
@@ -2756,7 +2950,8 @@
         "file",
         "request-id",
         "kind",
-        "report-day"
+        "report-day",
+        "answer-run-id"
       ],
       "required_options": [],
       "description": "生成报告"
@@ -2856,6 +3051,140 @@
       "options": [],
       "required_options": [],
       "description": "停止报告分享"
+    },
+    {
+      "command": "brand guidelines",
+      "category": "brand-and-export",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "读取版本化业务规范、写作指南和已确认事实"
+    },
+    {
+      "command": "kb lint",
+      "category": "kb-documents",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "stance",
+        "doc-id"
+      ],
+      "required_options": [],
+      "description": "按当前口径检查已存稿件或本地 Markdown，不调用模型"
+    },
+    {
+      "command": "execution plan",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "command",
+        "kind",
+        "mode",
+        "scope",
+        "checks",
+        "providers",
+        "question-ids",
+        "run-id",
+        "task-id",
+        "cloud"
+      ],
+      "required_options": [],
+      "description": "预估执行方式和费用"
+    },
+    {
+      "command": "optimization generate",
+      "category": "geo-insights",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "云端生成优化事项按实际用量计费，试点可由 Agent 分析。",
+      "arguments": [],
+      "options": [
+        "cloud",
+        "estimate",
+        "confirm-token-cost"
+      ],
+      "required_options": [],
+      "description": "根据最新证据生成优化事项"
+    },
+    {
+      "command": "compute status",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "task-id"
+      ],
+      "required_options": [],
+      "description": "查看本连接的推理进度"
+    },
+    {
+      "command": "compute next",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "task-id",
+        "resume"
+      ],
+      "required_options": [
+        "task-id"
+      ],
+      "description": "领取一份推理材料和输出结构"
+    },
+    {
+      "command": "compute submit",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "step_id"
+      ],
+      "options": [
+        "file"
+      ],
+      "required_options": [
+        "file"
+      ],
+      "description": "提交原始推理结果和领取凭证"
+    },
+    {
+      "command": "compute fallback-cloud",
+      "category": "geo-insights",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "剩余推理交给云端，按实际用量计费。",
+      "arguments": [],
+      "options": [
+        "task-id",
+        "estimate",
+        "confirm-token-cost"
+      ],
+      "required_options": [
+        "task-id"
+      ],
+      "description": "确认转交未完成步骤"
     }
   ]
 }

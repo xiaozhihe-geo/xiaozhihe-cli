@@ -133,7 +133,7 @@ xzh me --json
 
 - **版本号相同也可能有更新。** `xzh upgrade --check --json` 会比对本机程序和官网发行文件的 SHA-256 校验值。即使 `version` 与 `latest_version` 相同，`binary_update_available: true` 仍表示程序文件有差异。执行升级后，`binary_updated` 表示本次是否替换了程序。
 - **仅技能包有更新时**，如果程序校验值一致，升级会保留原程序并更新技能包，回执中会返回 `binary_updated: false`。
-- **低打扰升级提醒**：日常调用只读或业务命令时，若有兼容新版可用，JSON 回执的 `meta.update_available` 会携带升级提示，不会打断当前任务。
+- **升级提醒。** 连接或业务回执出现 `meta.update_available` 时，告知用户程序与技能包的版本。相同版本组合 24 小时内只提醒一次。只有 `latest_version` 时无需重复提醒。经用户同意再升级，开启新对话后加载新版技能。
 - **最低兼容版本拦截**：当本机客户端低于服务端 `min_version`（当前为 `0.3.0`）时，业务命令会返回退出码 `7`（对应版本过旧提示），执行 `xzh upgrade --json` 完成升级后即可恢复。
 
 ---

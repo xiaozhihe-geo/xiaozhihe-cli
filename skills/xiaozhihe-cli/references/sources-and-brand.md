@@ -26,3 +26,5 @@
 默认把已确认事实、当前 AI 写作指南及平台默认写作规范、已生效文档和我方信源写到目标目录，先看根目录的 README.md。需要最近的网页监测、诊断缺口与待办时加 `--with-geo`，需要待核对稿件时加 `--include-pending`。导出不消耗 Token。
 
 使用新的路径或空目录。加 `--zip` 会在目录中同时保留原包；用 `--zip -o ./资料包.zip` 可只保存压缩包。回执的 `data.files` 列出相对路径和 UTF-8 字节数，`data.bytes` 是纯文本合计。文件用于离线阅读；回写已有文档先用 `kb pull` 获取可提交的当前版本。
+
+先取 `brand guidelines` 的事实颗粒度和意图定义，自行整理事实、问题与竞品候选，附依据。用户核对后的正式事实才用 brand facts push，问题只存 question draft-save 草稿。competitor find 可能调用服务端模型，不能宣称零模型调用。自行整理的竞品经用户核对后按 brand update 流程保存。

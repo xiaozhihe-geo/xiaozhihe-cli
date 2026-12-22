@@ -8,7 +8,7 @@ description: >-
 compatibility: 需要本机已安装小纸鹤官方命令行工具（macOS / Linux / Windows），首次使用需浏览器授权。
 metadata:
   vendor: xiaozhihe
-  skill_version: "0.6.0"
+  skill_version: "0.7.4"
 ---
 
 # 小纸鹤 GEO 协同
@@ -16,10 +16,17 @@ metadata:
 通过官方命令行使用当前组织已开放的品牌业务。应直接读取真实记录，再回答用户的问题。
 先确定用户要看的品牌、要交付的结果，以及这次授权是查询、改稿、登记还是核对。
 
+## 先确定执行方与费用
+
+创作、核查与整理默认自行处理。用 `xzh brand guidelines --json` 取规范、指南和已确认事实，读问题集与已有稿件，按授权保存。`kb lint` 只查规范，发布前另用 `publish check`。用户明确要小纸鹤云端 AI 时才走相应收费命令。Agent 自己的模型或工具可能另计费。
+凡 `paid_token: true` 先用 `--estimate --json`。仅当 `execution_plan.requires_token_confirmation` 明确为 false 才可省去会员 Token 费用确认。其余须说明余额与预计消耗，获得本人本次同意才加 `--confirm-token-cost`，严禁自行确认。执行方式变化时重新核对。`--cloud` 只用于用户本次点名要云端的请求。
+监测、诊断和优化先读 [发布与运营](references/publish-and-ops.md) 的分步操作。正式采集、事实及问题集确认、授权与发表均由本人决定。网页和自动计划按原归属继续，禁止把旧任务拿来首次判定。
+
 ## 会话首次使用
 
-1. 在终端运行 `xzh version --json`，再用 `xzh auth status --json` 检查当前连接。
-   版本与身份检查静默完成。无需逐条播报命令、目录树及准备工作。
+1. 每次新对话首次使用小纸鹤时，先运行 `xzh version --json`，再运行 `xzh auth status --json` 核对连接并检查更新。检查完整回执中的 `meta`，不额外联网查版本。
+   首次及后续命令（含失败）只要返回 `meta.update_available`，必须在下一条给用户的回复中简短提醒一次，告知新版号，并说明可以帮忙升级。照常处理原任务，未经同意不升级。
+   工具已按程序和技能包的版本组合去重。同一版本 24 小时内只提醒一次，任一发布新版后首次收到新提醒就要转告。没有提醒时不播报常规检查，不凭 `latest_version` 重复提示。
 2. PATH 中找不到命令时使用 `~/.local/bin/xzh`。
    Windows 回退到 `%USERPROFILE%\.local\bin\xzh.exe`，PowerShell 用调用运算符 `&`。
    两处均不可用时按安装专题处理，避免全盘搜索程序。
@@ -73,7 +80,7 @@ metadata:
 ## 必须由用户确认的情况
 
 1. **收费 AI 命令必须先展示余额和预估并获用户本轮明确确认，严禁 Agent 自行添加 `--confirm-token-cost`。**
-   对 `paid_token: true` 的命令先用 `--estimate --json`，展示收费说明、预计消耗和当前 Token 余额。
+   需要收费时先用 `--estimate --json`，展示收费说明、预计消耗和当前 Token 余额。
    无预估时说明按实际用量计费。余额读取失败时先查 `billing status`，不得报零。
    仅在收到明确同意后移除预览开关并为该次命令追加确认开关。重试、续跑或换稿均需重新确认。
    退出码 2 且错误码为 `TOKEN_COST_CONFIRMATION_REQUIRED` 时操作已拦截，严禁自行重跑。
@@ -117,12 +124,12 @@ metadata:
 
 只在需要本人决定、受阻或结果改变时打断。写完文章要能打开回执所指的稿件。
 信源回执没有稿件版本时报告实际登记数量；不要把工具版本或文章总数写成内容版本。
-可选升级提示来自 `meta.update_available`。用户仅查询数据时，先完成他要的查询。
+升级提醒可随查询结果或待确认事项一起告知。若命令行文字和 JSON 同时提示同一次更新，只转述一次。
 
 ## 能力与凭据边界
 
 所有业务操作均经官方 `xzh`。可用本地编辑器修改已拉取的文件。
 禁止绕过 CLI 拼接原始 HTTP 请求，禁止读取、导出、打印令牌或把本机授权链接转给别人。
 账号改密码、成员权限管理、会员付款与彻底删除交给本人使用对应网页入口。
-用户要求 AI 审稿、按建议改写时，使用 kb audit 或 kb rewrite，按上文收费确认流程执行。发布预检使用 publish check，消耗 0 Token。读取已有结果时说明记录时间。
+用户明确要小纸鹤云端审稿、改写时，使用 kb audit 或 kb rewrite，按上文收费确认流程执行。发布预检使用 publish check，消耗 0 Token。读取已有结果时说明记录时间。
 操作范围之外的请求，简短说明当前能完成的部分，并保留用户已授权的其他工作。

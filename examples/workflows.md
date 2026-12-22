@@ -1,6 +1,6 @@
 # 典型协同工作流示例
 
-以下三个场景均使用虚构品牌 **「清风茶具」** 的占位编号（`00000000-0000-4000-8000-000000000010`）演示真实 `xzh 0.6.0` 命令组合。账号下仅有一个可见品牌时，可省略 `--brand` 参数。
+以下三个场景均使用虚构品牌 **「清风茶具」** 的占位编号（`00000000-0000-4000-8000-000000000010`）演示真实 `xzh 0.7.4` 命令组合。账号下仅有一个可见品牌时，可省略 `--brand` 参数。
 
 ---
 
@@ -34,7 +34,7 @@ xzh diagnosis show answer --brand 00000000-0000-4000-8000-000000000010 --json
 
 ```sh
 # 1. 先核对品牌已确认事实与写作指南
-xzh brand profile --brand 00000000-0000-4000-8000-000000000010 --json
+xzh brand guidelines --brand 00000000-0000-4000-8000-000000000010 --json
 xzh kb guide get --brand 00000000-0000-4000-8000-000000000010 -o guide.json --json
 
 # 2. 定位并拉取目标稿件（同时保留一份未改动底稿）
@@ -44,7 +44,10 @@ xzh kb pull 00000000-0000-4000-8000-000000000021 \
   -o base.md --with-images --json
 cp base.md work.md
 
-# 3. 编辑 work.md（不改动 YAML 中的 workspace_id / doc_id / revision / kind），然后提交
+# 3. 编辑 work.md（不改动 YAML 中的 workspace_id / doc_id / revision / kind），检查规范后再提交
+xzh kb lint -f work.md --brand 00000000-0000-4000-8000-000000000010 --stance restrained --json
+
+# 核对检查结果和改动范围，取得本次改稿授权后再保存
 xzh kb push work.md --stance restrained --note "补充公道杯容量匹配说明" --json
 ```
 
@@ -68,7 +71,7 @@ xzh kb push merged.md --note "合并网页端修订并补充容量说明" --json
 ### 审稿、改写与发布前风险预检
 
 ```sh
-# 可选：只查本次审稿的预估与余额，不执行审稿
+# 用户明确要求云端审稿时，先查预估与余额，不执行审稿
 xzh kb audit 00000000-0000-4000-8000-000000000021 \
   --brand 00000000-0000-4000-8000-000000000010 \
   --stance strict \

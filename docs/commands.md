@@ -1,6 +1,6 @@
-# 命令参考手册（xzh v0.6.0）
+# 命令参考手册（xzh v0.7.4）
 
-本文列出小纸鹤官方命令行工具 **`xzh 0.6.0`** 全部 **179 条公开命令**、全局参数、选项说明与退出码规范。
+本文列出小纸鹤官方命令行工具 **`xzh 0.7.4`** 全部 **197 条公开命令**、全局参数、选项说明与退出码规范。
 
 - 机器可读契约文件：[`schema/commands.json`](../schema/commands.json)
 - 官网在线手册：[`https://www.xiaozhihe.com/cli/docs`](https://www.xiaozhihe.com/cli/docs)
@@ -19,9 +19,11 @@
 
 **先核对范围。** 标为「品牌」的命令可用 `--brand` 指定品牌。下表用尖括号表示要替换的位置参数，粗体表示清单列出的必填选项。部分操作还需要按业务填写文件内容或满足组合条件，详见[官方技能](../skills/xiaozhihe-cli/SKILL.md)。
 
-**先核对费用。** 20 条收费命令列出各自的费用说明。先加 `--estimate --json` 展示余额与预估，缺少预估时说明按实际用量计费。只有用户明确同意本次任务后，才将 `--estimate` 替换成 `--confirm-token-cost` 执行一次。重试和续跑须重新确认。清理发布记录先加 `--dry-run` 预览。
+**先核对费用。** 23 条命令标有 `paid_token: true`。先加 `--estimate --json` 查看执行方案与费用。只有 `data.execution_plan.requires_token_confirmation` 明确为 `false` 时，才可按原授权去掉预估开关直接执行。其余情况先展示余额、费用说明与预计用量，缺少预估时说明按实际用量结算。用户同意后将 `--estimate` 换为 `--confirm-token-cost`，仅执行一次。收费任务重试、续跑或更换对象都需重新确认。
 
-## 二、179 条命令分类清单
+创作和核查默认由 Agent 根据品牌规范处理。用户明确要求本次使用小纸鹤云端时，才在支持的命令中加 `--cloud` 并按相同参数预估费用。Agent 本身的模型或工具可能另行计费。套餐与价格见[官网价格页](https://www.xiaozhihe.com/pricing)。
+
+## 二、197 条命令分类清单
 
 ### 1. 安装、授权与设备（8 条）
 
@@ -43,12 +45,13 @@
 | `xzh me` | — | 查询 | 查看账号与组织 |
 | `xzh me update` | `--file` | 写入 | 更新账号资料 |
 
-### 3. 品牌与事实（12 条）
+### 3. 品牌与事实（13 条）
 
 | 命令与位置参数 | 选项 | 范围与操作 | 用途与费用 |
 |---|---|---|---|
 | `xzh brand list` | — | 查询 | 列出可见品牌 |
 | `xzh brand profile` | — | 品牌 · 查询 | 查看品牌资料与已确认事实 |
+| `xzh brand guidelines` | — | 品牌 · 查询 | 读取版本化业务规范、写作指南和已确认事实 |
 | `xzh brand create` | `--file` `--request-id` `--name` `--industry` `--category` | 写入 | 创建品牌 |
 | `xzh brand show` | — | 品牌 · 查询 | 查看品牌 |
 | `xzh brand rename` | `--file` `--name` | 品牌 · 写入 | 重命名品牌 |
@@ -79,12 +82,13 @@
 | `xzh source remove-article <content_id>` | — | 品牌 · 写入 | 移除登记文章 |
 | `xzh source restore-article` | `--file` `--url` | 品牌 · 写入 | 恢复登记文章 |
 
-### 6. 知识库与写作（44 条）
+### 6. 知识库与写作（46 条）
 
 | 命令与位置参数 | 选项 | 范围与操作 | 用途与费用 |
 |---|---|---|---|
 | `xzh kb tree` | — | 品牌 · 查询 | 查看文件夹与文档 |
 | `xzh kb search <关键词>` | — | 品牌 · 查询 | 搜索知识库 |
+| `xzh kb lint` | `--file` `--stance` `--doc-id` | 品牌 · 写入 | 按当前口径检查已存稿件或本地 Markdown，不调用模型 |
 | `xzh kb pull <文档编号>` | `--output` `--with-images` `--images-dir` | 品牌 · 查询 | 拉取带 YAML 文件头的 Markdown |
 | `xzh kb create` | `--folder` **`--file`** `--cover` `--image-root` `--stance` `--note` `--request-id` | 品牌 · 写入 | 在指定文件夹创建待核对文档 |
 | `xzh kb push <文件>` | `--cover` `--image-root` `--stance` `--note` `--request-id` | 品牌 · 写入 | 按文件版本保存改稿 |
@@ -119,6 +123,7 @@
 | `xzh kb guide try` | `--file` `--request-id` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | AI试写。AI试写会消耗会员 Token，按实际用量计费。 |
 | `xzh kb polish <doc_id>` | `--file` `--request-id` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | AI润色改写。AI润色改写会消耗会员 Token，按实际用量计费。 |
 | `xzh kb check-facts <doc_id>` | `--file` `--request-id` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | AI检查全文。AI检查全文会消耗会员 Token，按实际用量计费。 |
+| `xzh kb cover idea` | `--file` `--request-id` `--title` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | AI 构思封面画面描述。成功生成新创意按实际用量扣减会员 Token，失败不扣。生成封面另计。 |
 | `xzh kb cover generate` | `--file` `--request-id` `--prompt` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | AI生成封面。AI生成封面会消耗会员 Token，按实际用量计费。 |
 | `xzh kb meta suggest <doc_id>` | `--file` `--request-id` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | AI补齐发布素材。AI补齐发布素材会消耗会员 Token，按实际用量计费。 |
 | `xzh kb write status` | — | 品牌 · 查询 | 查看写作状态 |
@@ -128,7 +133,9 @@
 | `xzh kb write run` | `--file` `--request-id` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | AI批量写稿。AI批量写稿会消耗会员 Token，按实际用量计费。 |
 | `xzh kb write again <doc_id>` | `--file` `--request-id` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | AI重新写稿。AI重新写稿会消耗会员 Token，按实际用量计费。 |
 
-### 7. 多平台发布（20 条）
+`kb lint` 可用 `-f article.md` 检查本地稿，或用 `--doc-id <文档编号>` 检查已存稿。需要云端封面创意时，用 `kb cover idea --title "文章标题" --estimate` 预估，或用 `-f idea.json` 提供 `title` 和文章摘要 `summary`。创意仅返回画面描述，生成封面需单独确认费用。
+
+### 7. 多平台发布（27 条）
 
 | 命令与位置参数 | 选项 | 范围与操作 | 用途与费用 |
 |---|---|---|---|
@@ -152,6 +159,17 @@
 | `xzh publish retry <task_id>` | `--file` `--refresh` `--omit-images` `--expected-at` | 品牌 · 写入 | 重试发布 |
 | `xzh publish account-queued` | `--site` | 品牌 · 查询 | 查看账号排队数量 |
 | `xzh publish account-disconnect` | `--file` `--site` | 品牌 · 写入 | 断开发布账号 |
+| `xzh publish video-list` | `--offset` `--state` `--q` | 品牌 · 查询 | 查看视频平台、账号及发布记录 |
+| `xzh publish video-show <batch_id>` | — | 品牌 · 查询 | 查看视频发布详情 |
+| `xzh publish video-prepare` | **`--file`** `--request-id` | 品牌 · 写入 | 按核对后的文案和文件信息建立视频记录，最多五站，须在浏览器选择原片 |
+| `xzh publish video-action <task_id>` | **`--action`** **`--attempt`** **`--status`** `--url` `--collector-id` `--expected-revision` `--collection-name` `--collection-key` `--episode` `--observed-episode` `--expected-at` | 品牌 · 写入 | 登记或更正作品链接、管理合集，五站均须有链接才算发布成功 |
+| `xzh publish video-remove-batch <batch_id>` | **`--version`** `--remove-own-source` | 品牌 · 写入 | 移除整批视频发布记录，默认保留我方信源 |
+| `xzh publish video-remove-task <task_id>` | **`--expected-at`** `--remove-own-source` | 品牌 · 写入 | 移除单站视频发布记录，默认保留我方信源 |
+| `xzh publish video-disconnect` | **`--platform`** **`--account-id`** | 品牌 · 写入 | 断开指定视频账号，不影响文章 |
+
+**视频发布。** `video-prepare` 只接收 64 KB 以内的清单，不能包含本机路径或文件内容。本人在浏览器选择原片、确认上传并在各站发表。按最新回执带上 `--expected-at`，用 `video-action --action published` 登记时必须附 `--url`。微信视频号须从微信复制作品链接，不计入网页信源。断开视频账号会取消该平台排队中的视频。
+
+**文章发布。** 公众号填稿完成后，由本人在原编辑页保存草稿或发表。
 
 **清理前先看范围。** `xzh publish clean <doc_id> --dry-run --json` 默认只预览缺少公开链接的失败记录（`failed`）和审核退回记录（`rejected`）。核对涉及的平台（`sites`）、预计移除条数（`removed`）和保留条数（`kept`），确认后再去掉 `--dry-run`。记录有变化时重新预览。
 
@@ -168,7 +186,7 @@
 | `xzh monitor source-platforms` | `--scope` `--comparable` | 品牌 · 查询 | 查看信源平台分布 |
 | `xzh monitor state` | — | 品牌 · 查询 | 查看监测状态 |
 | `xzh monitor account-bind` | `--file` | 品牌 · 写入 | 绑定监测账号 |
-| `xzh monitor run` | `--file` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | 发起网页监测并由AI判定。发起网页监测并由AI判定会消耗会员 Token，按实际用量计费。 |
+| `xzh monitor run` | `--file` `--confirm-token-cost` `--estimate` `--cloud` | 品牌 · 按方案计费的写入 | 发起网页监测并由 AI 判定。云端推理消耗会员 Token，试点由 Agent 推理时不扣小纸鹤 Token。 |
 | `xzh monitor pause <round_id>` | — | 品牌 · 写入 | 暂停监测 |
 | `xzh monitor resume <round_id>` | — | 品牌 · 写入 | 恢复监测 |
 | `xzh monitor jobs <round_id>` | — | 品牌 · 查询 | 查看轮次任务 |
@@ -178,7 +196,7 @@
 | `xzh monitor answer image-ticket <answer_id>` | — | 品牌 · 查询 | 获取回答图片凭据 |
 | `xzh monitor image-usage` | — | 品牌 · 查询 | 查看图片用量 |
 | `xzh monitor schedule` | `--file` | 品牌 · 写入 | 设置监测计划 |
-| `xzh monitor answer rejudge <answer_id>` | `--file` `--request-id` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | AI重新判定回答。AI重新判定回答会消耗会员 Token，按实际用量计费。 |
+| `xzh monitor answer rejudge <answer_id>` | `--file` `--request-id` `--confirm-token-cost` `--estimate` `--cloud` | 品牌 · 按方案计费的写入 | AI 重新判定回答。云端推理消耗会员 Token，试点由 Agent 推理时不扣小纸鹤 Token。 |
 
 ### 9. 问题集（9 条）
 
@@ -203,39 +221,43 @@
 | `xzh diagnosis progress` | — | 品牌 · 查询 | 查看诊断进度 |
 | `xzh diagnosis estimate` | `--kind` `--mode` `--scope` `--checks` `--question-ids` `--providers` `--run-id` | 品牌 · 查询 | 预估诊断用量 |
 | `xzh diagnosis answer-estimate` | — | 品牌 · 查询 | 预估接口回答用量 |
-| `xzh diagnosis run` | `--file` `--request-id` `--kind` `--mode` `--scope` `--checks` `--question-ids` `--providers` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | 发起AI诊断。发起AI诊断会消耗会员 Token，按实际用量计费。 |
+| `xzh diagnosis run` | `--file` `--request-id` `--kind` `--mode` `--scope` `--checks` `--question-ids` `--providers` `--confirm-token-cost` `--estimate` `--cloud` | 品牌 · 按方案计费的写入 | 发起 AI 诊断。云端推理消耗会员 Token。试点由 Agent 判断，官方搜索与提问仍按实际用量计费。 |
 | `xzh diagnosis resume <run_id>` | `--file` `--request-id` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | 续跑官网诊断。续跑官网诊断会消耗会员 Token，按实际用量计费。 |
 | `xzh diagnosis run-detail <run_id>` | — | 品牌 · 查询 | 查看诊断任务 |
 | `xzh diagnosis run-answers <run_id>` | `--question-id` `--ids` | 品牌 · 查询 | 查看诊断回答 |
 | `xzh diagnosis misjudge <run_id>` | `--file` `--request-id` | 品牌 · 写入 | 标记误判 |
 | `xzh diagnosis correct <run_id>` | `--file` `--request-id` | 品牌 · 写入 | 提交诊断更正 |
 
-### 11. 优化事项（7 条）
+### 11. 优化事项（8 条）
 
 | 命令与位置参数 | 选项 | 范围与操作 | 用途与费用 |
 |---|---|---|---|
 | `xzh optimization list` | — | 品牌 · 查询 | 查看优化事项 |
+| `xzh optimization generate` | `--cloud` `--estimate` `--confirm-token-cost` | 品牌 · 按方案计费的写入 | 根据最新证据生成优化事项。云端生成优化事项按实际用量计费，试点可由 Agent 分析。 |
 | `xzh optimization show <item_id>` | — | 品牌 · 查询 | 查看优化事项详情 |
 | `xzh optimization create` | `--file` `--request-id` `--title` | 品牌 · 写入 | 新增优化事项 |
 | `xzh optimization action <item_id>` | `--file` `--action` | 品牌 · 写入 | 更新优化状态 |
 | `xzh optimization links <item_id>` | `--file` | 品牌 · 写入 | 更新关联链接 |
-| `xzh optimization offsite <item_id>` | `--file` `--request-id` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | 发起站外分析。发起站外分析会消耗会员 Token，按实际用量计费。 |
-| `xzh optimization recheck <item_id>` | `--file` `--request-id` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | 发起官网复检。发起官网复检会消耗会员 Token，按实际用量计费。 |
+| `xzh optimization offsite <item_id>` | `--file` `--request-id` `--confirm-token-cost` `--estimate` `--cloud` | 品牌 · 按方案计费的写入 | 发起站外分析。云端推理消耗会员 Token，试点由 Agent 推理时不扣小纸鹤 Token。 |
+| `xzh optimization recheck <item_id>` | `--file` `--request-id` `--confirm-token-cost` `--estimate` `--cloud` | 品牌 · 按方案计费的写入 | 发起官网复检。云端推理消耗会员 Token，试点由 Agent 推理时不扣小纸鹤 Token。 |
 
-### 12. 报告与分享（10 条）
+### 12. 报告与分享（11 条）
 
 | 命令与位置参数 | 选项 | 范围与操作 | 用途与费用 |
 |---|---|---|---|
-| `xzh report list` | `--offset` `--limit` `--kind` | 品牌 · 查询 | 查看历史报告 |
+| `xzh report list` | `--offset` `--limit` `--kind` `--source` `--answer-run-id` | 品牌 · 查询 | 查看历史报告 |
+| `xzh report pending-api` | — | 品牌 · 查询 | 查看待生成的接口诊断报告 |
 | `xzh report show <报告编号>` | — | 品牌 · 查询 | 读取报告详情 |
 | `xzh report answer <report_id> <answer_id>` | — | 品牌 · 查询 | 查看报告原话 |
-| `xzh report create` | `--file` `--request-id` `--kind` `--report-day` | 品牌 · 写入 | 生成报告 |
+| `xzh report create` | `--file` `--request-id` `--kind` `--report-day` `--answer-run-id` | 品牌 · 写入 | 生成报告 |
 | `xzh report revise <report_id>` | `--file` `--request-id` | 品牌 · 写入 | 修订报告 |
 | `xzh report finish-archives <report_id>` | — | 品牌 · 写入 | 完成归档 |
 | `xzh report export <report_id>` | **`--output`** | 品牌 · 查询 | 导出报告 |
 | `xzh report share status <report_id>` | — | 品牌 · 查询 | 查看分享状态 |
 | `xzh report share set <report_id>` | `--file` `--days` `--password` `--show-source` | 品牌 · 写入 | 设置报告分享 |
 | `xzh report share stop <report_id>` | — | 品牌 · 写入 | 停止报告分享 |
+
+先用 `report pending-api` 取得待生成的接口诊断轮次与日期。创建时用 `report create --kind diagnosis --report-day <日期> --answer-run-id <轮次编号>`。查询时用 `report list --kind diagnosis --source api`，网页报告用 `--source web`。生成优化事项需要单独预估和授权。
 
 ### 13. 会员与用量（3 条）
 
@@ -296,11 +318,12 @@
 | `xzh trial status` | — | 品牌 · 查询 | 查看免费试测 |
 | `xzh trial start` | `--file` `--request-id` | 品牌 · 写入 | 领取并开始免费试测 |
 
-### 20. 分析（3 条）
+### 20. 分析（4 条）
 
 | 命令与位置参数 | 选项 | 范围与操作 | 用途与费用 |
 |---|---|---|---|
 | `xzh analysis diagnosis` | `--scope` `--report-day` | 品牌 · 查询 | 查看回答诊断 |
+| `xzh analysis diagnosis-links` | — | 品牌 · 查询 | 查看诊断关联的优化事项 |
 | `xzh analysis decision` | `--file` | 品牌 · 写入 | 提交诊断意见 |
 | `xzh analysis job <job_id>` | — | 品牌 · 查询 | 查看分析任务 |
 
@@ -313,28 +336,49 @@
 | `xzh review batch` | `--file` | 品牌 · 写入 | 批量提交复核 |
 | `xzh review rule <answer_id>` | `--file` | 品牌 · 写入 | 保存复核规则 |
 
+### 22. 执行方案与分步推理（5 条）
+
+| 命令与位置参数 | 选项 | 范围与操作 | 用途与费用 |
+|---|---|---|---|
+| `xzh execution plan` | `--command` `--kind` `--mode` `--scope` `--checks` `--providers` `--question-ids` `--run-id` `--task-id` `--cloud` | 品牌 · 查询 | 预估执行方式和费用 |
+| `xzh compute status` | `--task-id` | 品牌 · 查询 | 查看本连接的推理进度 |
+| `xzh compute next` | **`--task-id`** `--resume` | 品牌 · 写入 | 领取一份推理材料和输出结构 |
+| `xzh compute submit <step_id>` | **`--file`** | 品牌 · 写入 | 提交原始推理结果和领取凭证 |
+| `xzh compute fallback-cloud` | **`--task-id`** `--estimate` `--confirm-token-cost` | 品牌 · 收费写入 | 确认转交未完成步骤。剩余推理交给云端，按实际用量计费。 |
+
+试点任务先查 `compute status`，再用原连接按任务编号领取和提交。等待采集时保留进度，只有 `all_done` 表示全部完成。中断后先核实原任务状态。仅在用户指定转交云端时，用 `compute fallback-cloud --task-id <任务编号> --estimate` 预估剩余工作。范围变化须再次预估并确认。详见[分步推理说明](../skills/xiaozhihe-cli/references/publish-and-ops.md)。
+
 ## 三、选项速查
 
 | 选项 | 用法 |
 |---|---|
+| `--account-id` | 视频平台的连接编号 |
 | `--action` | 操作类型 |
+| `--answer-run-id` | 接口回答诊断的轮次编号 |
+| `--attempt` | 本次视频任务的轮次，从 1 开始 |
 | `--before` | 历史版本上界 |
 | `--brand` | 品牌编号或团队审计筛选 |
 | `--category` | 品类 |
 | `--check` | 开关：仅检查新版本，不修改本机安装 |
 | `--checks` | 检查项，逗号分隔 |
+| `--cloud` | 本次要求使用小纸鹤云端，不改变以后偏好 |
+| `--collection-key` | 已核对的合集或系列编号，不填网址 |
+| `--collection-name` | 目标视频合集名称，哔哩哔哩填写系列名 |
+| `--collector-id` | 已连接当前品牌的浏览器助手编号 |
+| `--command` | 待预估命令全名，用引号包住 |
 | `--comparable` | 仅可比样本 |
 | `--confirm-token-cost` | 取得本轮用户明确确认后执行单次收费任务 |
 | `--cover` | 封面本地图片文件或公开 HTTP(S) 图片网址 |
 | `--curve` | 是否返回曲线，true或false |
 | `--days` | 报告分享天数，0、7或30 |
 | `--device` | 设备名称，最多 80 字 |
-| `--doc-id` | 发布文档编号 |
+| `--doc-id` | 发布文档或待检查稿件编号 |
 | `--dry-run` | 仅预览清理范围 |
 | `--end` | 截止日期 |
-| `--estimate` | 只读查询余额和预估，不执行任务 |
+| `--episode` | 目标集号，1 至 9999 |
+| `--estimate` | 只查看执行方式、费用和余额，不执行目标任务 |
 | `--expected-at` | 发布记录更新时间 |
-| `--expected-revision` | 当前版本 |
+| `--expected-revision` | 当前版本，操作已登记视频的合集时用 collection_revision |
 | `--file` | 输入 JSON、Markdown 或上传文件路径 |
 | `--folder` | 目标文件夹 UUID（新建时也可从 YAML 头 folder_id 读取） |
 | `--history` | 最近最多 12 条审稿对话的 JSON 文件（每条含 role 与 content） |
@@ -355,6 +399,7 @@
 | `--move` | 移动文件夹 |
 | `--name` | 名称 |
 | `--note` | 修改原因说明，最多 200 字 |
+| `--observed-episode` | 平台实际显示的集号，未知请省略 |
 | `--offset` | 分页偏移量，非负整数 |
 | `--omit-images` | 重试时忽略图片 |
 | `--output` | 本地输出文件或目录路径 |
@@ -362,7 +407,7 @@
 | `--parent-id` | 父文件夹编号 |
 | `--password` | 报告分享四位密码 |
 | `--period` | 本期current或上期previous |
-| `--platform` | 信源平台名称 |
+| `--platform` | 信源平台名称或视频平台代号 |
 | `--prompt` | 本轮审稿或改写要求，最多 500 字 |
 | `--providers` | AI平台，逗号分隔 |
 | `--q` | 搜索词 |
@@ -374,22 +419,24 @@
 | `--removed-at` | 单条移除回执时间 |
 | `--report-day` | 报告日期 |
 | `--request-id` | 幂等提交 UUID |
+| `--resume` | 急停解除且重新获准后，明确恢复本连接的原任务 |
 | `--review-only` | 仅待复核 |
 | `--revision` | 正整数文档版本号（缺省时先读取当前文档版本） |
 | `--round` | 任务轮次 |
-| `--run-id` | 诊断编号 |
+| `--run-id` | 原诊断编号 |
 | `--save-as` | 在原文件夹另存的新稿标题 |
 | `--scope` | 分析或诊断范围 |
 | `--show-source` | 报告显示来源，true或false |
 | `--site` | 平台域名 |
 | `--sites` | 逗号分隔的目标平台域名或平台代号 |
+| `--source` | 报告数据来源，web 为网页，api 为接口 |
 | `--stance` | 写作尺度：full（宽松）、restrained（标准）或 strict（严格） |
-| `--state` | 工单状态 |
-| `--status` | 品牌状态或清理状态列表 |
-| `--task-id` | 发布任务编号 |
-| `--title` | 文章标题 |
+| `--state` | 工单状态或视频记录状态 |
+| `--status` | 品牌状态、清理状态列表或视频任务当前状态 |
+| `--task-id` | 发布、监测、重判、诊断或优化任务编号 |
+| `--title` | 文章标题或封面创意所用标题 |
 | `--topic` | 选题 |
-| `--url` | 公开可访问的文章网址 |
+| `--url` | 公开文章或视频作品网址 |
 | `--version` | 发布记录版本 |
 | `--version-id` | 文档版本编号 |
 | `--with-geo` | 开关：导出资料包时附加近期网页监测指标与诊断摘要 |
@@ -407,7 +454,7 @@
 |---|---|---|
 | `0` | 成功 | 读取 `data`，核对对象编号、版本号或 `web_url` |
 | `1` | 其他错误或网络异常 | 检查 `error.code`；写操作网络中断时先读回对象最新状态，确认是否已落库再决定重试 |
-| `2` | 参数、输入文件错误或待确认 Token 费用 | 收到 `TOKEN_COST_CONFIRMATION_REQUIRED` 时停止并请用户确认费用。 检查必填项、文件头 YAML 或参数格式；不确定时调用 `xzh schema --json` |
+| `2` | 参数、输入文件错误或待确认 Token 费用 | 收到 `TOKEN_COST_CONFIRMATION_REQUIRED` 时停止并请用户确认费用。检查必填项、文件头 YAML 或参数格式；不确定时调用 `xzh schema --json` |
 | `3` | 未登录或授权失效 | 提示用户执行 `xzh auth login --json` 重新完成本机浏览器授权 |
 | `4` | 权限不足或只读状态 | 停止写入并说明所需权限，保留用户本地改稿 |
 | `5` | 版本冲突（409）或重复提交编号冲突 | 版本冲突时按「保留本地改稿 → `kb pull` 拉取最新版到另一文件 → 三方合并 → 新版头重推」处理 |
