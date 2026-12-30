@@ -1,0 +1,22 @@
+XiaoZhiHe GEO — Scope, Trademark, and Proprietary Software Notice
+
+1. Scope of the MIT License in `LICENSE`
+   The MIT License in `LICENSE` applies solely to the public materials published
+   in this repository: Markdown documentation (`README*.md`, `docs/`, `CHANGELOG.md`,
+   `SECURITY.md`), Agent Skill specification files (`skills/`), plugin manifests
+   (`.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/`, `.cursor-plugin/`), the public sanitized
+   command schema (`schema/`), and anonymized examples (`examples/`).
+
+2. Trademark & Brand Assets
+   The names "小纸鹤", "小纸鹤 GEO", "XiaoZhiHe", and brand logos in `assets/`
+   remain the exclusive property of 杭州市西湖区凌野信息技术咨询服务工作室（个体工商户）
+   (杭州凌野工作室). Nothing in `LICENSE` grants trademark rights or permission
+   to imply official endorsement.
+
+3. Proprietary Platform & Precompiled Client
+   The XiaoZhiHe GEO SaaS platform, backend services, browser collector, and
+   precompiled `xzh` CLI binaries distributed via https://www.xiaozhihe.com/
+   are proprietary software and are NOT open-sourced under `LICENSE`. Use of
+   the platform and official `xzh` binary is governed by the official Terms of
+   Service (https://www.xiaozhihe.com/terms) and Privacy Policy
+   (https://www.xiaozhihe.com/privacy).

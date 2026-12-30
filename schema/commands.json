@@ -1,9 +1,9 @@
 {
   "cli": "xzh",
-  "version": "0.7.4",
-  "skill_version": "0.7.4",
+  "version": "0.7.7",
+  "skill_version": "0.7.7",
   "min_version": "0.3.0",
-  "released_at": "2026-12-21T00:00:00Z",
+  "released_at": "2026-12-26T00:00:00Z",
   "official_docs_url": "https://www.xiaozhihe.com/cli/docs",
   "install_instructions_url": "https://www.xiaozhihe.com/cli/install.md",
   "latest_manifest_url": "https://www.xiaozhihe.com/cli/latest.json",
@@ -40,11 +40,13 @@
     "episode": "目标集号，1 至 9999",
     "estimate": "只读查询余额和预估，不执行任务",
     "expected-at": "发布记录更新时间",
+    "expected-name": "改名前的文件夹名称",
     "expected-revision": "当前版本",
     "file": "输入 JSON、Markdown 或上传文件路径",
     "folder": "目标文件夹 UUID（新建时也可从 YAML 头 folder_id 读取）",
+    "group": "补齐清单内的一个分组，如 yuanbao，仅选该组可补项",
     "history": "最近最多 12 条审稿对话的 JSON 文件（每条含 role 与 content）",
-    "ids": "回答编号，逗号分隔",
+    "ids": "回答、补齐项或已登记文章的编号，多个用逗号分隔",
     "image-root": "显式允许额外读取的本地图片目录",
     "images-dir": "指定图片输出目录（需与 --with-images 同用）",
     "include-draft": "包含问题草稿",
@@ -53,7 +55,7 @@
     "inline": "内联读取",
     "intent": "问题分类",
     "item-id": "优化事项编号",
-    "kind": "诊断、问题、报告类型或图片用途",
+    "kind": "诊断、问题、报告类型或图片用途。优化事项为 site、content、material、other",
     "label": "图库说明，最多 80 字",
     "limit": "单页条数，1 至 100 的整数",
     "member": "成员编号",
@@ -69,8 +71,10 @@
     "parent-id": "父文件夹编号",
     "password": "报告分享四位密码",
     "period": "本期current或上期previous",
+    "plan-revision": "补齐清单的 revision 或优化预估的 plan_revision",
     "platform": "信源平台名称",
     "prompt": "本轮审稿或改写要求，最多 500 字",
+    "provider": "单个 AI 平台，选 doubao、deepseek、qwen 或 yuanbao",
     "providers": "AI平台，逗号分隔",
     "q": "搜索词",
     "question-id": "问题编号",
@@ -82,6 +86,7 @@
     "report-day": "报告日期",
     "request-id": "幂等提交 UUID",
     "resume": "急停解除且重新获准后，明确恢复本连接的原任务",
+    "resume-id": "续跑官网诊断时的原任务编号",
     "review-only": "仅待复核",
     "revision": "正整数文档版本号（缺省时先读取当前文档版本）",
     "round": "任务轮次",
@@ -91,16 +96,18 @@
     "show-source": "报告显示来源，true或false",
     "site": "平台域名",
     "sites": "逗号分隔的目标平台域名或平台代号",
-    "source": "报告数据来源，web 为网页，api 为接口",
+    "source": "报告为 web 或 api。优化事项为 ai（含网页和接口）、site、search、manual",
     "stance": "写作尺度：full（宽松）、restrained（标准）或 strict（严格）",
     "state": "工单状态",
-    "status": "品牌状态或清理状态列表",
+    "speed": "监测速度 slow、standard（默认）、fast，续采仅可维持或调慢",
+    "status": "品牌状态、清理状态列表或优化状态 todo、done、ignored",
     "task-id": "轮次、重判、诊断或优化任务编号",
     "title": "文章标题",
     "topic": "选题",
     "url": "公开可访问的文章网址",
     "version": "发布记录版本",
     "version-id": "文档版本编号",
+    "view": "diagnosis list 可选 site、search 或 answer，diagnosis run-detail 仅支持 answer 回看指定轮次",
     "with-geo": "开关：导出资料包时附加近期网页监测指标与诊断摘要",
     "with-images": "开关：拉取稿件时同时下载正文插图和封面",
     "zip": "开关：导出资料包时生成或保留压缩包"
@@ -319,7 +326,7 @@
         "images-dir"
       ],
       "required_options": [],
-      "description": "拉取带 YAML 文件头的 Markdown"
+      "description": "拉取 Markdown 或 HTML 源码与版本文件"
     },
     {
       "command": "kb create",
@@ -341,7 +348,7 @@
       "required_options": [
         "file"
       ],
-      "description": "在指定文件夹创建待核对文档"
+      "description": "在指定文件夹创建待核对的文档或 HTML"
     },
     {
       "command": "kb push",
@@ -361,7 +368,7 @@
         "request-id"
       ],
       "required_options": [],
-      "description": "按文件版本保存改稿"
+      "description": "按文件版本保存改稿或 HTML 源码"
     },
     {
       "command": "kb image upload",
@@ -606,9 +613,11 @@
       "paid_token": false,
       "cost_notice": "",
       "arguments": [],
-      "options": [],
+      "options": [
+        "view"
+      ],
       "required_options": [],
-      "description": "查看三项诊断"
+      "description": "查看三项诊断与本轮补齐清单，指定 --view 只取单项摘要和记录"
     },
     {
       "command": "diagnosis show",
@@ -622,7 +631,7 @@
       ],
       "options": [],
       "required_options": [],
-      "description": "查看单项诊断"
+      "description": "查看单项诊断与本轮补齐清单"
     },
     {
       "command": "optimization list",
@@ -632,9 +641,13 @@
       "paid_token": false,
       "cost_notice": "",
       "arguments": [],
-      "options": [],
+      "options": [
+        "kind",
+        "source",
+        "status"
+      ],
       "required_options": [],
-      "description": "查看优化事项"
+      "description": "按类型、来源和状态查看优化事项"
     },
     {
       "command": "report list",
@@ -1716,6 +1729,7 @@
       "options": [
         "file",
         "name",
+        "expected-name",
         "parent-id",
         "move"
       ],
@@ -1749,6 +1763,7 @@
       "options": [
         "file",
         "title",
+        "expected-revision",
         "stance"
       ],
       "required_options": [],
@@ -2372,21 +2387,7 @@
       "arguments": [],
       "options": [],
       "required_options": [],
-      "description": "查看监测状态"
-    },
-    {
-      "command": "monitor account-bind",
-      "category": "geo-insights",
-      "access": "write",
-      "brand_scoped": true,
-      "paid_token": false,
-      "cost_notice": "",
-      "arguments": [],
-      "options": [
-        "file"
-      ],
-      "required_options": [],
-      "description": "绑定监测账号"
+      "description": "查看监测状态与本轮补齐清单"
     },
     {
       "command": "monitor run",
@@ -2398,6 +2399,7 @@
       "arguments": [],
       "options": [
         "file",
+        "speed",
         "confirm-token-cost",
         "estimate",
         "cloud"
@@ -2429,9 +2431,35 @@
       "arguments": [
         "round_id"
       ],
-      "options": [],
+      "options": [
+        "speed"
+      ],
       "required_options": [],
-      "description": "恢复监测"
+      "description": "恢复监测，可维持原速或调慢"
+    },
+    {
+      "command": "monitor repair",
+      "category": "geo-insights",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "沿用原任务执行方式，按选择预估会员 Token。补采还需本人确认并指定原助手。",
+      "arguments": [
+        "round_id"
+      ],
+      "options": [
+        "plan-revision",
+        "ids",
+        "group",
+        "collector-id",
+        "request-id",
+        "estimate",
+        "confirm-token-cost"
+      ],
+      "required_options": [
+        "plan-revision"
+      ],
+      "description": "按清单版本补齐网页监测，指定 --group 或 --ids"
     },
     {
       "command": "monitor jobs",
@@ -2669,6 +2697,34 @@
       "description": "查看分析任务"
     },
     {
+      "command": "diagnosis index",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看诊断记录、进度和版本，不读取诊断正文"
+    },
+    {
+      "command": "diagnosis receipt",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "request_id"
+      ],
+      "options": [
+        "resume-id"
+      ],
+      "required_options": [],
+      "description": "用原提交编号查询诊断任务，续跑时加 --resume-id"
+    },
+    {
       "command": "diagnosis progress",
       "category": "geo-insights",
       "access": "read",
@@ -2756,6 +2812,29 @@
       "description": "续跑官网诊断"
     },
     {
+      "command": "diagnosis repair",
+      "category": "geo-insights",
+      "access": "write-token",
+      "brand_scoped": true,
+      "paid_token": true,
+      "cost_notice": "沿用原任务执行方式，按选择预估会员 Token。只补缺项，已保存的原话不再提问。",
+      "arguments": [
+        "run_id"
+      ],
+      "options": [
+        "plan-revision",
+        "ids",
+        "group",
+        "request-id",
+        "estimate",
+        "confirm-token-cost"
+      ],
+      "required_options": [
+        "plan-revision"
+      ],
+      "description": "按清单版本补齐诊断，指定 --group 或 --ids"
+    },
+    {
       "command": "diagnosis run-detail",
       "category": "geo-insights",
       "access": "read",
@@ -2765,7 +2844,9 @@
       "arguments": [
         "run_id"
       ],
-      "options": [],
+      "options": [
+        "view"
+      ],
       "required_options": [],
       "description": "查看诊断任务"
     },
@@ -2785,6 +2866,26 @@
       ],
       "required_options": [],
       "description": "查看诊断回答"
+    },
+    {
+      "command": "diagnosis search-results",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "run_id"
+      ],
+      "options": [
+        "question-id",
+        "provider"
+      ],
+      "required_options": [
+        "question-id",
+        "provider"
+      ],
+      "description": "查看本轮指定问题在一个 AI 平台的搜索结果"
     },
     {
       "command": "diagnosis misjudge",
@@ -2845,10 +2946,11 @@
       "options": [
         "file",
         "request-id",
-        "title"
+        "title",
+        "kind"
       ],
       "required_options": [],
-      "description": "新增优化事项"
+      "description": "手动添加优化事项，类型默认 other"
     },
     {
       "command": "optimization action",
@@ -2866,6 +2968,24 @@
       ],
       "required_options": [],
       "description": "更新优化状态"
+    },
+    {
+      "command": "optimization associate",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "item_id"
+      ],
+      "options": [
+        "ids"
+      ],
+      "required_options": [
+        "ids"
+      ],
+      "description": "为写文章事项追加关联本品牌已登记的文章"
     },
     {
       "command": "optimization links",
@@ -2896,6 +3016,7 @@
       "options": [
         "file",
         "request-id",
+        "plan-revision",
         "confirm-token-cost",
         "estimate",
         "cloud"
@@ -2916,6 +3037,7 @@
       "options": [
         "file",
         "request-id",
+        "plan-revision",
         "confirm-token-cost",
         "estimate",
         "cloud"
@@ -3098,7 +3220,11 @@
         "question-ids",
         "run-id",
         "task-id",
-        "cloud"
+        "cloud",
+        "plan-revision",
+        "ids",
+        "group",
+        "collector-id"
       ],
       "required_options": [],
       "description": "预估执行方式和费用"
@@ -3113,11 +3239,12 @@
       "arguments": [],
       "options": [
         "cloud",
+        "plan-revision",
         "estimate",
         "confirm-token-cost"
       ],
       "required_options": [],
-      "description": "根据最新证据生成优化事项"
+      "description": "根据诊断首次生成或增量更新优化事项"
     },
     {
       "command": "compute status",

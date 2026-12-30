@@ -1,5 +1,5 @@
 {
-  "_notice": "以下为 xzh 0.7.4 的 --json 回执示例，使用虚构品牌「清风茶具」和占位编号。改稿成功的回执仅摘录部分字段。",
+  "_notice": "以下为 xzh 0.7.7 的 --json 回执示例，使用虚构品牌「清风茶具」和占位编号。改稿成功的回执仅摘录部分字段。",
   "me_success_exit_0": {
     "data": {
       "user_id": "00000000-0000-4000-8000-000000000001",
@@ -10,9 +10,9 @@
     "meta": {
       "request_id": "00000000-0000-4000-8000-000000000901",
       "server_time": "2026-12-22T02:15:00Z",
-      "latest_version": "0.7.4",
+      "latest_version": "0.7.7",
       "min_version": "0.3.0",
-      "skill_version": "0.7.4"
+      "skill_version": "0.7.7"
     }
   },
   "kb_push_success_exit_0": {
@@ -30,9 +30,9 @@
     "meta": {
       "request_id": "00000000-0000-4000-8000-000000000902",
       "server_time": "2026-12-22T02:18:10Z",
-      "latest_version": "0.7.4",
+      "latest_version": "0.7.7",
       "min_version": "0.3.0",
-      "skill_version": "0.7.4"
+      "skill_version": "0.7.7"
     }
   },
   "kb_push_revision_conflict_exit_5": {
@@ -62,10 +62,10 @@
   },
   "upgrade_check_exit_0": {
     "data": {
-      "version": "0.7.4",
-      "latest_version": "0.7.4",
-      "skill_version": "0.7.4",
-      "installed_skill_version": "0.7.4",
+      "version": "0.7.7",
+      "latest_version": "0.7.7",
+      "skill_version": "0.7.7",
+      "installed_skill_version": "0.7.7",
       "binary_update_available": false,
       "skill_update_available": false
     },

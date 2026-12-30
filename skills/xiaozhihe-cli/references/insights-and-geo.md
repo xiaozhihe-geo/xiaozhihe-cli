@@ -7,8 +7,9 @@
 | 品类可见率怎样 | `xzh monitor overview` 取概览。按回执说明样本、时段和平台；需要解释变化时再看原话 |
 | AI 具体说了什么 | `xzh monitor answers --offset 0 --limit 30` 分页取原话。保留题目、平台、时间、引用与原句；依据记录区分提及、推荐和首推 |
 | 这些问题来自哪里 | `xzh question list` 取已确认问题集及返回版本，用问题原文与回答对应 |
-| 哪类诊断有结果 | `xzh diagnosis list` 取三项状态，再以 `xzh diagnosis show site`（网站）、`search`（AI 搜索）或 `answer`（AI 回答）读相应详情 |
-| 先做哪项优化 | `xzh optimization list` 读取现有事项，核实其关联问题、诊断或报告依据，保留实际状态 |
+| 哪类诊断有结果 | `xzh diagnosis index` 查看记录和进度。用 `xzh diagnosis list --view search` 取 AI 搜索摘要，官网选 site，接口回答选 answer。三项完整结果用 `xzh diagnosis list`，单项完整结果用 `xzh diagnosis show search` 等。网页回答诊断用 `xzh analysis diagnosis` |
+| 某道题搜到了什么 | 用搜索摘要的 search.runId 和题目 id 执行 `xzh diagnosis search-results <轮次编号> --question-id <题目编号> --provider qwen`。平台可选 doubao、deepseek、qwen、yuanbao。轮次失效时重新读取摘要并核对编号 |
+| 先做哪项优化 | `xzh optimization list` 可按 `--kind site --source manual --status todo` 等条件组合筛选。查看事项时按 is_manual 区分手动与诊断来源 |
 | 回顾某次结论 | `xzh report list --offset 0 --limit 30` 定位历史报告，再用 `xzh report show <报告编号>` 取详情，写明报告日期及范围 |
 
 互不依赖的概览、问题集、诊断列表可以在同一轮并发读取。详情依赖上一步找出的真实报告或稿件编号，须串行。分页最多取到本次问题所需范围；`limit` 为 1–100，`offset` 从 0 开始。回执没有用户指定周期时说明已取得的数据覆盖范围。

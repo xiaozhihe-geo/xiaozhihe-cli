@@ -7,9 +7,23 @@
 
 ---
 
+## [0.7.7] - 2026-12-26
+
+技能包 `0.7.7`，最低兼容客户端 `0.3.0`。[安装核验指南](docs/verify-installation.md) · [仓内 SHA-256 清单](checksums/0.7.7.txt) · [官网校验文件](https://www.xiaozhihe.com/cli/releases/0.7.7/checksums.txt)
+
+自上次公开仓同步 0.7.4 以来，[命令手册](docs/commands.md)新增 6 条、移除 1 条，共 202 条。其中 25 条可能消耗会员 Token。
+
+- 网页监测不再绑定采集账号，移除 `monitor account-bind`。新建监测可选速度，续采可调慢。
+- 监测与诊断可只补失败项。诊断可按项查看、逐题读取搜索结果，用原提交编号查询回执。
+- 优化事项支持分类添加、组合筛选和关联已登记文章。生成前单独预估，并核对本次执行方案的版本。
+- 知识库支持 HTML 源码与版本文件，文档改名需核对版本。
+- 公开仓新增英文说明、三篇 GEO 实战与选型指南，以及 Claude Code、Codex、Cursor 插件清单。
+
+---
+
 ## [0.7.4] - 2026-12-21
 
-技能包 `0.7.4`，最低兼容客户端 `0.3.0`。[安装核验指南](docs/verify-installation.md) · [仓内 SHA-256 清单](checksums/0.7.4.txt) · [官网校验文件](https://www.xiaozhihe.com/cli/releases/0.7.4/checksums.txt)
+技能包 `0.7.4`，最低兼容客户端 `0.3.0`。[安装核验指南](docs/verify-installation.md) · [仓内 SHA-256 清单](checksums/0.7.4.txt)
 
 与上次公开仓版本 0.6.0 相比，[命令手册](docs/commands.md)新增 18 条命令，共 197 条。
 

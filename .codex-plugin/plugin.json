@@ -1,0 +1,43 @@
+{
+  "name": "xiaozhihe-geo",
+  "version": "0.7.7",
+  "description": "Official XiaoZhiHe GEO Agent Skill for the local xzh CLI. Track brand visibility, citations, and factual accuracy across Doubao, DeepSeek, Qwen, and Yuanbao, edit knowledge-base drafts safely, and run pre-publish checks.",
+  "author": {
+    "name": "XiaoZhiHe Team",
+    "email": "hello@xiaozhihe.com"
+  },
+  "homepage": "https://www.xiaozhihe.com/cli/docs",
+  "repository": "https://github.com/xiaozhihe-geo/xiaozhihe-cli",
+  "license": "MIT",
+  "keywords": [
+    "geo",
+    "aeo",
+    "ai-search",
+    "ai-visibility",
+    "brand-monitoring",
+    "doubao",
+    "deepseek",
+    "qwen",
+    "yuanbao",
+    "agent-skills",
+    "cli",
+    "xiaozhihe"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "小纸鹤 GEO",
+    "shortDescription": "监测与优化豆包、DeepSeek、千问、元宝品牌可见度与引用",
+    "longDescription": "Official XiaoZhiHe GEO Agent Skill powered by the local xzh CLI. Inspect 4-platform Chinese AI visibility (Doubao, DeepSeek, Qwen, Yuanbao), review cited sources and diagnostics, edit brand knowledge-base articles with 409 conflict protection, and run platform pre-publish checks.",
+    "developerName": "XiaoZhiHe Team",
+    "category": "Marketing",
+    "websiteURL": "https://www.xiaozhihe.com/",
+    "privacyPolicyURL": "https://www.xiaozhihe.com/privacy",
+    "termsOfServiceURL": "https://www.xiaozhihe.com/terms",
+    "logo": "./assets/xiaozhihe-logo.svg",
+    "defaultPrompt": [
+      "查看我们品牌最近在豆包、DeepSeek、千问、元宝的品类可见率、竞品对照与主要引用信源。",
+      "读取品牌已确认事实和写作指南，拉取品牌介绍稿件做规范检查并给出修改建议。",
+      "请按 https://www.xiaozhihe.com/cli/install.md 安装并配置小纸鹤官方命令行工具 xzh，然后发起浏览器授权。"
+    ]
+  }
+}

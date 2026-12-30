@@ -8,7 +8,7 @@ description: >-
 compatibility: 需要本机已安装小纸鹤官方命令行工具（macOS / Linux / Windows），首次使用需浏览器授权。
 metadata:
   vendor: xiaozhihe
-  skill_version: "0.7.4"
+  skill_version: "0.7.7"
 ---
 
 # 小纸鹤 GEO 协同
@@ -50,7 +50,7 @@ metadata:
 | 用户要做的事 | 本次需要读的文件 |
 |---|---|
 | 安装、首次授权、连接中断、更新技能 | [安装与授权](references/auth-and-setup.md) |
-| 写文章、替换图片或封面、更新写作指南、处理冲突 | [知识库工作流](references/kb-workflow.md) |
+| 读写 HTML、写文章、替换图片或封面、更新写作指南、处理冲突 | [知识库工作流](references/kb-workflow.md) |
 | 对照 AI 原话、指标、诊断、优化事项与报告 | [GEO 洞察与复盘](references/insights-and-geo.md) |
 | 导出品牌资料包用于离线备份或其他工具、核对品牌资料与已确认事实、查询或登记公开信源 | [品牌与我方信源](references/sources-and-brand.md) |
 | 发布与队列、问题集、监测控制、诊断、优化、报告分享、计费与工单 | [发布与运营](references/publish-and-ops.md) |

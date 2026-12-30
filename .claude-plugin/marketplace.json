@@ -1,0 +1,32 @@
+{
+  "name": "xiaozhihe-geo",
+  "owner": {
+    "name": "XiaoZhiHe Team",
+    "email": "hello@xiaozhihe.com"
+  },
+  "metadata": {
+    "description": "Official XiaoZhiHe GEO plugin marketplace for monitoring and optimizing brand visibility across Doubao, DeepSeek, Qwen, and Yuanbao via the xzh CLI and Agent Skill."
+  },
+  "plugins": [
+    {
+      "name": "xiaozhihe-geo",
+      "source": "./",
+      "description": "Official XiaoZhiHe GEO Agent Skill for the xzh CLI. Monitor brand mentions, rankings, citations, and factual accuracy across Doubao, DeepSeek, Qwen, and Yuanbao, edit knowledge-base articles safely, and run pre-publish checks.",
+      "category": "marketing",
+      "keywords": [
+        "geo",
+        "aeo",
+        "ai-search",
+        "ai-visibility",
+        "brand-monitoring",
+        "doubao",
+        "deepseek",
+        "qwen",
+        "yuanbao",
+        "agent-skills",
+        "cli",
+        "xiaozhihe"
+      ]
+    }
+  ]
+}
