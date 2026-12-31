@@ -11,7 +11,7 @@
 
   <p>
     在 <strong>Claude Code、Codex、Cursor、WorkBuddy、千问办公</strong> 或终端里，查看监测结果并优化品牌内容，了解品牌在 <strong>豆包、DeepSeek、千问、元宝</strong> 中的提及、推荐与信源引用情况。<br />
-    <sub>Official CLI (<code>xzh</code>) docs, Agent Skill &amp; plugin manifests for <strong>XiaoZhiHe GEO</strong> (v0.7.7).</sub>
+    <sub>Official CLI (<code>xzh</code>) docs, Agent Skill &amp; plugin manifests for <strong>XiaoZhiHe GEO</strong> (v0.7.8).</sub>
   </p>
 
   <p>
@@ -127,9 +127,9 @@ xzh brand list --json
 
 ---
 
-## 核心能力与收费透明边界（v0.7.7）
+## 核心能力与收费透明边界（v0.7.8）
 
-`xzh` 实时继承当前账号在目标组织中的角色权限与品牌范围（只读成员仅可查询，已归档品牌只读），全部 202 条命令见 **[命令参考手册](docs/commands.md)**。
+`xzh` 实时继承当前账号在目标组织中的角色权限与品牌范围（只读成员仅可查询，已归档品牌只读），全部 207 条命令见 **[命令参考手册](docs/commands.md)**。
 
 | 业务领域 | 开放级别 | 代表能力 |
 |---|---|---|

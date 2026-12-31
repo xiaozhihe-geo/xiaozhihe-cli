@@ -6,7 +6,7 @@
 
 `xzh brand profile --brand <品牌编号> --json` 返回当前品牌资料和已确认事实。以 `confirmed_facts` 为引用依据，核对名称、官网、事实的具体表述及已有依据。对没有记录的事实保留“待补充”，将存疑的说法交给用户核实。用户核对后才可用 `brand facts push -f facts.json` 保存。将本次读取的 `facts_revision` 填入 `expected_revision`，同时提交完整的 payload 和本次 request_id。不能代为确认新事实。
 
-用 `brand material upload -f 资料.pdf` 提取文字，`brand facts organize -f organize.json --estimate` 先查费用，按总入口要求单次确认。用 `brand facts organize-status` 查看候选结果。批量登记用 `source add-articles -f links.json`，文件含 urls 数组。
+用 `brand material upload -f 资料.pdf` 提取文字，`brand facts organize -f organize.json --estimate` 先查费用，按总入口要求单次确认。用 `brand facts organize-status` 查看候选结果。接单回执不明时按原请求号核对和重试。若最近的成功结果尚未采用，先让用户核对并确认替换，再在输入文件中填写 `replace_result_id`。其值取成功的 `job.id`，最近任务失败时取 `previous_result.id`。批量登记用 `source add-articles -f links.json`，文件含 urls 数组。
 
 写品牌介绍时可同时读取品牌资料和写作指南。先确定哪些句子有事实依据，再按用户指示改稿。品牌知识库文章的修改不能代替品牌事实确认。
 
@@ -22,6 +22,8 @@
 ## 导出品牌资料包
 
 用户要求离线留档或交给其他 AI 工具时，执行 `xzh export -o ./brand-pack --json`。多品牌时用 `--brand <品牌编号>` 指定本次品牌。所有者、管理员和获分配该品牌的运营成员可导出，归档后也可留档。
+
+只导出部分内容时传 `--sections`，按需用逗号连接 facts（品牌资料）、guide（AI 写作指南）、kb（知识库）、sources（我方信源）、geo（监测与诊断摘要）。例如 `xzh export --sections guide,kb -o ./writing --json` 只取指南和知识库。仅在选了 kb 时可加 `--include-pending`。`--with-geo` 会额外加入摘要。导出前用 `export preview` 核对数量，旧程序不支持选择范围时去网页选择，不能扩大授权范围。
 
 默认把已确认事实、当前 AI 写作指南及平台默认写作规范、已生效文档和我方信源写到目标目录，先看根目录的 README.md。需要最近的网页监测、诊断缺口与待办时加 `--with-geo`，需要待核对稿件时加 `--include-pending`。导出不消耗 Token。
 

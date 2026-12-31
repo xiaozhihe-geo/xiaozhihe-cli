@@ -7,9 +7,20 @@
 
 ---
 
+## [0.7.8] - 2026-12-29
+
+技能包 `0.7.8`，最低兼容客户端 `0.3.0`。[安装核验指南](docs/verify-installation.md) · [仓内 SHA-256 清单](checksums/0.7.8.txt) · [官网校验文件](https://www.xiaozhihe.com/cli/releases/0.7.8/checksums.txt)
+
+[命令手册](docs/commands.md)新增 5 条，共 207 条，其中 25 条可能消耗会员 Token。
+
+- 用 `publish check --full` 查看完整预检。创建发布批次需带预检时的稿件版本，清理记录需带清理预览返回的版本。
+- 新增 `monitor summary` 和 `monitor answer expedite`，可查看工作进展、加急指定的排队任务。重判前可先预估费用。
+- 新增 `report options`、`report effect-options` 和 `report preview`。可先选诊断轮次，按监测期补出效果报告，分享前预览对方可见的内容。
+- 支持按范围导出资料、回看历史 AI 搜索和核对多条搜索依据。
+
 ## [0.7.7] - 2026-12-26
 
-技能包 `0.7.7`，最低兼容客户端 `0.3.0`。[安装核验指南](docs/verify-installation.md) · [仓内 SHA-256 清单](checksums/0.7.7.txt) · [官网校验文件](https://www.xiaozhihe.com/cli/releases/0.7.7/checksums.txt)
+技能包 `0.7.7`，最低兼容客户端 `0.3.0`。[安装核验指南](docs/verify-installation.md) · [仓内 SHA-256 清单](checksums/0.7.7.txt)
 
 自上次公开仓同步 0.7.4 以来，[命令手册](docs/commands.md)新增 6 条、移除 1 条，共 202 条。其中 25 条可能消耗会员 Token。
 

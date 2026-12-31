@@ -1,7 +1,7 @@
 {
   "name": "xiaozhihe-geo",
   "displayName": "小纸鹤 GEO (XiaoZhiHe GEO)",
-  "version": "0.7.7",
+  "version": "0.7.8",
   "description": "Official XiaoZhiHe GEO Agent Skill for the local xzh CLI. Track brand visibility, rankings, citations, and factual accuracy across Doubao, DeepSeek, Qwen, and Yuanbao, revise brand knowledge-base drafts safely, and run pre-publish checks.",
   "author": {
     "name": "XiaoZhiHe Team",

@@ -1,9 +1,9 @@
 {
   "cli": "xzh",
-  "version": "0.7.7",
-  "skill_version": "0.7.7",
+  "version": "0.7.8",
+  "skill_version": "0.7.8",
   "min_version": "0.3.0",
-  "released_at": "2026-12-26T00:00:00Z",
+  "released_at": "2026-12-29T00:00:00Z",
   "official_docs_url": "https://www.xiaozhihe.com/cli/docs",
   "install_instructions_url": "https://www.xiaozhihe.com/cli/install.md",
   "latest_manifest_url": "https://www.xiaozhihe.com/cli/latest.json",
@@ -44,6 +44,7 @@
     "expected-revision": "当前版本",
     "file": "输入 JSON、Markdown 或上传文件路径",
     "folder": "目标文件夹 UUID（新建时也可从 YAML 头 folder_id 读取）",
+    "full": "开关：同时查看原稿、排版、发布账号及现有任务",
     "group": "补齐清单内的一个分组，如 yuanbao，仅选该组可补项",
     "history": "最近最多 12 条审稿对话的 JSON 文件（每条含 role 与 content）",
     "ids": "回答、补齐项或已登记文章的编号，多个用逗号分隔",
@@ -70,7 +71,7 @@
     "page": "页码",
     "parent-id": "父文件夹编号",
     "password": "报告分享四位密码",
-    "period": "本期current或上期previous",
+    "period": "监测期编号（正整数），会员用量用 current 或 previous",
     "plan-revision": "补齐清单的 revision 或优化预估的 plan_revision",
     "platform": "信源平台名称",
     "prompt": "本轮审稿或改写要求，最多 500 字",
@@ -88,26 +89,29 @@
     "resume": "急停解除且重新获准后，明确恢复本连接的原任务",
     "resume-id": "续跑官网诊断时的原任务编号",
     "review-only": "仅待复核",
-    "revision": "正整数文档版本号（缺省时先读取当前文档版本）",
+    "revision": "正整数版本号，创建发布批次时必填预检返回的 revision",
     "round": "任务轮次",
     "run-id": "原诊断编号",
     "save-as": "在原文件夹另存的新稿标题",
     "scope": "分析或诊断范围",
+    "sections": "只导出所选内容，逗号分隔 facts、guide、kb、sources、geo",
     "show-source": "报告显示来源，true或false",
     "site": "平台域名",
     "sites": "逗号分隔的目标平台域名或平台代号",
-    "source": "报告为 web 或 api。优化事项为 ai（含网页和接口）、site、search、manual",
-    "stance": "写作尺度：full（宽松）、restrained（标准）或 strict（严格）",
-    "state": "工单状态",
+    "sample-id": "信源平台分布的采样编号，取自同来源的趋势记录",
+    "start-id": "趋势对比起点编号，取自同来源的 starts 列表",
+    "source": "监测概览用 auto、web 或 api，信源用 web 或 api。报告列表为 web 或 api，预览时 1 显示来源、0 隐藏。优化事项为 ai（含网页和接口）、site、search、manual",
     "speed": "监测速度 slow、standard（默认）、fast，续采仅可维持或调慢",
+    "stance": "写作尺度：full（宽松）、restrained（标准）或 strict（严格）",
+    "state": "工单状态 open、closed，或视频任务筛选状态",
     "status": "品牌状态、清理状态列表或优化状态 todo、done、ignored",
     "task-id": "轮次、重判、诊断或优化任务编号",
     "title": "文章标题",
     "topic": "选题",
     "url": "公开可访问的文章网址",
-    "version": "发布记录版本",
+    "version": "发布记录版本，清理时取 --dry-run 返回的 version",
     "version-id": "文档版本编号",
-    "view": "diagnosis list 可选 site、search 或 answer，diagnosis run-detail 仅支持 answer 回看指定轮次",
+    "view": "diagnosis list 可选 site、search、answer，diagnosis run-detail 可选 search、answer，report effect-options 可选 compare、period",
     "with-geo": "开关：导出资料包时附加近期网页监测指标与诊断摘要",
     "with-images": "开关：拉取稿件时同时下载正文插图和封面",
     "zip": "开关：导出资料包时生成或保留压缩包"
@@ -235,12 +239,13 @@
         "output",
         "with-geo",
         "include-pending",
-        "zip"
+        "zip",
+        "sections"
       ],
       "required_options": [
         "output"
       ],
-      "description": "将当前品牌资料包导出到本地目录"
+      "description": "导出全部默认资料，或用 --sections 指定范围"
     },
     {
       "command": "brand profile",
@@ -476,10 +481,11 @@
         "文档编号"
       ],
       "options": [
-        "sites"
+        "sites",
+        "full"
       ],
       "required_options": [],
-      "description": "查看目标平台的风险原句和外链状态"
+      "description": "预检目标平台，--full 返回备稿和平台详情"
     },
     {
       "command": "kb review",
@@ -570,10 +576,25 @@
       "options": [
         "end",
         "intent",
-        "curve"
+        "curve",
+        "period",
+        "source",
+        "start-id"
       ],
       "required_options": [],
       "description": "查看监测概览"
+    },
+    {
+      "command": "monitor summary",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看概览工作进展"
     },
     {
       "command": "monitor answers",
@@ -662,10 +683,53 @@
         "limit",
         "kind",
         "source",
-        "answer-run-id"
+        "answer-run-id",
+        "period"
       ],
       "required_options": [],
       "description": "查看历史报告"
+    },
+    {
+      "command": "report effect-options",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "view"
+      ],
+      "required_options": [],
+      "description": "查看效果报告的可选日期与诊断轮次"
+    },
+    {
+      "command": "report options",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看可生成报告的诊断结果"
+    },
+    {
+      "command": "report preview",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "report_id"
+      ],
+      "options": [
+        "source"
+      ],
+      "required_options": [],
+      "description": "预览报告分享页"
     },
     {
       "command": "report pending-api",
@@ -913,7 +977,11 @@
         "request-id"
       ],
       "required_options": [],
-      "description": "新建工单"
+      "description": "新建工单",
+      "file_example": {
+        "workspace_id": "00000000-0000-4000-8000-000000000001",
+        "body": "示例问题，请帮助核对这次导出。"
+      }
     },
     {
       "command": "support report",
@@ -1099,7 +1167,19 @@
         "request-id"
       ],
       "required_options": [],
-      "description": "保存品牌事实"
+      "description": "保存品牌事实",
+      "file_example": {
+        "expected_revision": 2,
+        "payload": {
+          "facts": [
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "name": "产品名称",
+              "statement": "示例产品名为云桥。"
+            }
+          ]
+        }
+      }
     },
     {
       "command": "brand material upload",
@@ -1159,7 +1239,19 @@
         "request-id"
       ],
       "required_options": [],
-      "description": "保存我方信源"
+      "description": "保存我方信源",
+      "file_example": {
+        "expected_revision": 3,
+        "payload": {
+          "url": "https://example.org",
+          "accounts": [
+            {
+              "platform": "知乎",
+              "value": "https://www.zhihu.com/org/example"
+            }
+          ]
+        }
+      }
     },
     {
       "command": "source articles",
@@ -1188,7 +1280,12 @@
         "file"
       ],
       "required_options": [],
-      "description": "批量登记文章"
+      "description": "批量登记文章",
+      "file_example": {
+        "urls": [
+          "https://example.org/articles/1"
+        ]
+      }
     },
     {
       "command": "source remove-article",
@@ -1372,7 +1469,19 @@
         "item-id"
       ],
       "required_options": [],
-      "description": "创建发布批次"
+      "description": "提交发布批次，须保留预检时的稿件版本",
+      "file_example": {
+        "expected_revision": 7,
+        "sites": [
+          "zhihu.com"
+        ],
+        "overrides": [
+          {
+            "site": "zhihu.com",
+            "title": "怎样挑选团队协作工具"
+          }
+        ]
+      }
     },
     {
       "command": "publish add-link",
@@ -1446,7 +1555,9 @@
         "remove-own-source",
         "doc-id"
       ],
-      "required_options": [],
+      "required_options": [
+        "expected-at"
+      ],
       "description": "移除单条发布记录"
     },
     {
@@ -1479,10 +1590,18 @@
       "options": [
         "file",
         "status",
-        "dry-run"
+        "dry-run",
+        "version"
       ],
       "required_options": [],
-      "description": "清理未成功发布记录"
+      "description": "预览未成功的发布记录，按同一文档、状态和预览版本清理",
+      "file_example": {
+        "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "statuses": [
+          "failed",
+          "rejected"
+        ]
+      }
     },
     {
       "command": "publish remove-article",
@@ -1498,7 +1617,9 @@
         "version",
         "remove-own-source"
       ],
-      "required_options": [],
+      "required_options": [
+        "version"
+      ],
       "description": "移除整篇发布记录"
     },
     {
@@ -2199,7 +2320,18 @@
         "file"
       ],
       "required_options": [],
-      "description": "保存问题草稿"
+      "description": "保存问题草稿",
+      "file_example": {
+        "expected_revision": 2,
+        "questions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "text": "团队协作工具有哪些值得推荐？",
+            "group": "category",
+            "intent": "推荐"
+          }
+        ]
+      }
     },
     {
       "command": "question confirm",
@@ -2214,7 +2346,11 @@
         "request-id"
       ],
       "required_options": [],
-      "description": "确认问题集"
+      "description": "确认问题集",
+      "file_example": {
+        "expected_revision": 3,
+        "expected_fact_revision": 2
+      }
     },
     {
       "command": "question change",
@@ -2372,7 +2508,9 @@
       "arguments": [],
       "options": [
         "scope",
-        "comparable"
+        "comparable",
+        "source",
+        "sample-id"
       ],
       "required_options": [],
       "description": "查看信源平台分布"
@@ -2405,7 +2543,18 @@
         "cloud"
       ],
       "required_options": [],
-      "description": "发起网页监测并由AI判定"
+      "description": "发起网页监测并由AI判定",
+      "file_example": {
+        "collector_id": "00000000-0000-4000-8000-000000000001",
+        "acknowledged": true,
+        "speed": "standard",
+        "engines": [
+          "doubao",
+          "deepseek",
+          "qwen",
+          "yuanbao"
+        ]
+      }
     },
     {
       "command": "monitor pause",
@@ -2559,7 +2708,11 @@
         "file"
       ],
       "required_options": [],
-      "description": "设置监测计划"
+      "description": "设置监测计划",
+      "file_example": {
+        "collector_id": "00000000-0000-4000-8000-000000000001",
+        "enabled": false
+      }
     },
     {
       "command": "analysis diagnosis",
@@ -2660,7 +2813,14 @@
         "file"
       ],
       "required_options": [],
-      "description": "保存复核规则"
+      "description": "保存复核规则",
+      "file_example": {
+        "expected_judgment_id": "00000000-0000-4000-8000-000000000001",
+        "brand_key": "main",
+        "mentioned": true,
+        "quote": "云桥",
+        "reason": "回答原文直接提及品牌"
+      }
     },
     {
       "command": "monitor answer rejudge",
@@ -2680,7 +2840,32 @@
         "cloud"
       ],
       "required_options": [],
-      "description": "AI重新判定回答"
+      "description": "重新判定回答，仅提前执行排队任务请用 monitor answer expedite",
+      "file_example": {
+        "expected_task": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "status": "succeeded"
+        }
+      }
+    },
+    {
+      "command": "monitor answer expedite",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "answer_id"
+      ],
+      "options": [
+        "task-id",
+        "request-id"
+      ],
+      "required_options": [
+        "task-id"
+      ],
+      "description": "仅加急指定的排队任务，状态变化时停止，不另建判定"
     },
     {
       "command": "analysis job",
@@ -2790,7 +2975,11 @@
         "cloud"
       ],
       "required_options": [],
-      "description": "发起AI诊断"
+      "description": "发起AI诊断",
+      "file_example": {
+        "kind": "search",
+        "mode": "full"
+      }
     },
     {
       "command": "diagnosis resume",
@@ -2848,7 +3037,7 @@
         "view"
       ],
       "required_options": [],
-      "description": "查看诊断任务"
+      "description": "读取任务或按 answer、search 查看指定轮次"
     },
     {
       "command": "diagnosis run-answers",
@@ -2919,7 +3108,15 @@
         "request-id"
       ],
       "required_options": [],
-      "description": "提交诊断更正"
+      "description": "更正当前搜索摘要，支持关联多条依据",
+      "file_example": {
+        "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "related_keys": [
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        ],
+        "status": "correct",
+        "reason": "已逐条核对对应来源页"
+      }
     },
     {
       "command": "optimization show",
@@ -3001,7 +3198,13 @@
         "file"
       ],
       "required_options": [],
-      "description": "更新关联链接"
+      "description": "更新关联链接",
+      "file_example": {
+        "expected_links": [],
+        "links": [
+          "https://example.org/articles/1"
+        ]
+      }
     },
     {
       "command": "optimization offsite",
@@ -3073,7 +3276,8 @@
         "request-id",
         "kind",
         "report-day",
-        "answer-run-id"
+        "answer-run-id",
+        "period"
       ],
       "required_options": [],
       "description": "生成报告"
