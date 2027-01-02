@@ -11,7 +11,7 @@
 
   <p>
     Monitor and optimize how <strong>Doubao, DeepSeek, Qwen, and Yuanbao</strong> mention, rank, and cite your brand—directly from <strong>Claude Code, Codex, Cursor, WorkBuddy, Qwen Work</strong>, or your terminal.<br />
-    <sub>Official CLI documentation, standard Agent Skill, plugin manifests, and public command schema for <strong>XiaoZhiHe GEO</strong> (v0.7.8).</sub>
+    <sub>Official CLI documentation, standard Agent Skill, plugin manifests, and public command schema for <strong>XiaoZhiHe GEO</strong> (v0.7.9).</sub>
   </p>
 
   <p>

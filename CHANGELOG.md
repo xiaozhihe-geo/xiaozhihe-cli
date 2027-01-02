@@ -7,9 +7,20 @@
 
 ---
 
+## [0.7.9] - 2026-12-31
+
+技能包 `0.7.9`，最低兼容客户端 `0.3.0`。[安装核验指南](docs/verify-installation.md) · [仓内 SHA-256 清单](checksums/0.7.9.txt) · [官网校验文件](https://www.xiaozhihe.com/cli/releases/0.7.9/checksums.txt)
+
+[命令手册](docs/commands.md)新增 5 条，共 212 条，其中 25 条可能消耗会员 Token。
+
+- 新增 `question restore` 与 `question facts`，可恢复历史问题集、调整问题的应提及品牌事实。
+- 新增 `monitor history`、`monitor round` 与 `monitor api-sample`，可按日期、轮次查看监测结果与接口监测试题。
+- `monitor source-platforms` 新增 `--answers-only`，只查看回答引用的信源、不附带 AI 搜索结果；接口回答须同时指定 `--source api` 和 `--sample-id`。
+- 无法确认收费操作是否已提交时，可按回执提示核对进度，避免重复提交。
+
 ## [0.7.8] - 2026-12-29
 
-技能包 `0.7.8`，最低兼容客户端 `0.3.0`。[安装核验指南](docs/verify-installation.md) · [仓内 SHA-256 清单](checksums/0.7.8.txt) · [官网校验文件](https://www.xiaozhihe.com/cli/releases/0.7.8/checksums.txt)
+技能包 `0.7.8`，最低兼容客户端 `0.3.0`。[安装核验指南](docs/verify-installation.md) · [仓内 SHA-256 清单](checksums/0.7.8.txt)
 
 [命令手册](docs/commands.md)新增 5 条，共 207 条，其中 25 条可能消耗会员 Token。
 

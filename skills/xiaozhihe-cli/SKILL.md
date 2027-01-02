@@ -8,7 +8,7 @@ description: >-
 compatibility: 需要本机已安装小纸鹤官方命令行工具（macOS / Linux / Windows），首次使用需浏览器授权。
 metadata:
   vendor: xiaozhihe
-  skill_version: "0.7.8"
+  skill_version: "0.7.9"
 ---
 
 # 小纸鹤 GEO 协同

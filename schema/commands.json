@@ -1,9 +1,9 @@
 {
   "cli": "xzh",
-  "version": "0.7.8",
-  "skill_version": "0.7.8",
+  "version": "0.7.9",
+  "skill_version": "0.7.9",
   "min_version": "0.3.0",
-  "released_at": "2026-12-29T00:00:00Z",
+  "released_at": "2026-12-31T00:00:00Z",
   "official_docs_url": "https://www.xiaozhihe.com/cli/docs",
   "install_instructions_url": "https://www.xiaozhihe.com/cli/install.md",
   "latest_manifest_url": "https://www.xiaozhihe.com/cli/latest.json",
@@ -17,6 +17,7 @@
     "account-id": "视频平台的连接编号",
     "action": "操作类型",
     "answer-run-id": "接口回答诊断的轮次编号",
+    "answers-only": "只查看回答引用的信源，不附带 AI 搜索结果",
     "attempt": "本次视频任务的轮次，从 1 开始",
     "before": "历史版本上界",
     "brand": "品牌编号或团队审计筛选",
@@ -98,14 +99,14 @@
     "show-source": "报告显示来源，true或false",
     "site": "平台域名",
     "sites": "逗号分隔的目标平台域名或平台代号",
-    "sample-id": "信源平台分布的采样编号，取自同来源的趋势记录",
+    "sample-id": "信源平台分布的轮次编号，取自同品牌、同来源的趋势记录。--source api 时必填",
     "start-id": "趋势对比起点编号，取自同来源的 starts 列表",
     "source": "监测概览用 auto、web 或 api，信源用 web 或 api。报告列表为 web 或 api，预览时 1 显示来源、0 隐藏。优化事项为 ai（含网页和接口）、site、search、manual",
     "speed": "监测速度 slow、standard（默认）、fast，续采仅可维持或调慢",
     "stance": "写作尺度：full（宽松）、restrained（标准）或 strict（严格）",
     "state": "工单状态 open、closed，或视频任务筛选状态",
     "status": "品牌状态、清理状态列表或优化状态 todo、done、ignored",
-    "task-id": "轮次、重判、诊断或优化任务编号",
+    "task-id": "轮次、重判、诊断、优化或发布任务编号",
     "title": "文章标题",
     "topic": "选题",
     "url": "公开可访问的文章网址",
@@ -2368,6 +2369,51 @@
       "description": "调整问题"
     },
     {
+      "command": "question facts",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "调整问题的应提及品牌事实",
+      "file_example": {
+        "expected_revision": 5,
+        "expected_fact_revision": 4,
+        "expected_version": 3,
+        "question_id": "00000000-0000-4000-8000-000000000001",
+        "expected_facts": [
+          "00000000-0000-4000-8000-000000000002"
+        ]
+      }
+    },
+    {
+      "command": "question restore",
+      "category": "geo-insights",
+      "access": "write",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [
+        "file",
+        "request-id"
+      ],
+      "required_options": [],
+      "description": "将历史问题集恢复为新版本",
+      "file_example": {
+        "expected_revision": 5,
+        "expected_fact_revision": 4,
+        "expected_version": 3,
+        "restore_version": 1
+      }
+    },
+    {
       "command": "question history",
       "category": "geo-insights",
       "access": "read",
@@ -2428,7 +2474,11 @@
         "estimate"
       ],
       "required_options": [],
-      "description": "AI联网生成问题"
+      "description": "AI联网生成问题",
+      "file_example": {
+        "kind": "questions",
+        "expected_revision": 3
+      }
     },
     {
       "command": "question generate-apply",
@@ -2510,10 +2560,11 @@
         "scope",
         "comparable",
         "source",
-        "sample-id"
+        "sample-id",
+        "answers-only"
       ],
       "required_options": [],
-      "description": "查看信源平台分布"
+      "description": "查看信源平台分布。接口回答须同时指定 --source api 和 --sample-id，网页监测默认优先取本期最近已结束的一轮"
     },
     {
       "command": "monitor state",
@@ -2609,6 +2660,46 @@
         "plan-revision"
       ],
       "description": "按清单版本补齐网页监测，指定 --group 或 --ids"
+    },
+    {
+      "command": "monitor history",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [],
+      "options": [],
+      "required_options": [],
+      "description": "查看网页监测日期"
+    },
+    {
+      "command": "monitor round",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "round_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看网页监测轮次"
+    },
+    {
+      "command": "monitor api-sample",
+      "category": "geo-insights",
+      "access": "read",
+      "brand_scoped": true,
+      "paid_token": false,
+      "cost_notice": "",
+      "arguments": [
+        "run_id"
+      ],
+      "options": [],
+      "required_options": [],
+      "description": "查看接口监测原题和结果"
     },
     {
       "command": "monitor jobs",

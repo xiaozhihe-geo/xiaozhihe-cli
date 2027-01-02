@@ -5,7 +5,7 @@
 | 问题 | 读取路径与解释 |
 |---|---|
 | 品类可见率怎样 | `xzh monitor overview --source auto` 查看同源趋势。来源可选 web 或 api。按 `starts` 返回的编号传 `--start-id` 选择起点，同日各轮分别选择。历史按期查询继续用 `--period`，不同时指定来源 |
-| 信源和工作进展 | `xzh monitor source-platforms --source api --sample-id <接口轮次编号>` 读取该次回答的引用，网页用 web 和网页采样编号。AI 搜索单独读取。`xzh monitor summary` 查看当前品牌的工作进展 |
+| 信源和工作进展 | `xzh monitor source-platforms --source api --sample-id <接口轮次编号>` 读取该次回答的引用，网页用 web 和网页采样编号。加 `--answers-only` 只读回答信源。AI 搜索按自己的检测时间统计。`xzh monitor summary` 中，`published` 是当前已发篇数，`search_checked` 和 `cite_checked` 分别是搜索和网页回答核对的篇数。补录或改链从下一轮开始核对，缺样本不当作零命中 |
 | AI 具体说了什么 | `xzh monitor answers --offset 0 --limit 30` 分页取原话。保留题目、平台、时间、引用与原句；依据记录区分提及、推荐和首推 |
 | 这些问题来自哪里 | `xzh question list` 取已确认问题集及返回版本，用问题原文与回答对应 |
 | 哪类诊断有结果 | `xzh diagnosis index` 查看记录和进度。用 `xzh diagnosis list --view search` 取 AI 搜索摘要，官网选 site，接口回答选 answer。三项完整结果用 `xzh diagnosis list`，单项完整结果用 `xzh diagnosis show search` 等。网页回答诊断用 `xzh analysis diagnosis` |

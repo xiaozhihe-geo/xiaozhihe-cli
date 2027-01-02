@@ -1,6 +1,6 @@
-# 命令参考手册（xzh v0.7.8）
+# 命令参考手册（xzh v0.7.9）
 
-本文列出小纸鹤官方命令行工具 **`xzh 0.7.8`** 全部 **207 条公开命令**、全局参数、选项说明与退出码规范。
+本文列出小纸鹤官方命令行工具 **`xzh 0.7.9`** 全部 **212 条公开命令**、全局参数、选项说明与退出码规范。
 
 - 机器可读契约文件：[`schema/commands.json`](../schema/commands.json)
 - 官网在线手册：[`https://www.xiaozhihe.com/cli/docs`](https://www.xiaozhihe.com/cli/docs)
@@ -23,7 +23,7 @@
 
 创作和核查默认由 Agent 根据品牌规范处理。用户明确要求本次使用小纸鹤云端时，才在支持的命令中加 `--cloud` 并按相同参数预估费用。Agent 本身的模型或工具可能另行计费。套餐与价格见[官网价格页](https://www.xiaozhihe.com/pricing)。
 
-## 二、207 条命令分类清单
+## 二、212 条命令分类清单
 
 ### 1. 安装、授权与设备（8 条）
 
@@ -177,14 +177,17 @@
 
 `publish clean` 会保留已有公开链接、正在发布和已标记发布成功的记录。网页的「清理全部缺链接记录」范围更大，缺少链接的记录即使正在发布或已标记成功，也会被清理。
 
-### 8. 网页监测（18 条）
+### 8. 网页监测（21 条）
 
 | 命令与位置参数 | 选项 | 范围与操作 | 用途与费用 |
 |---|---|---|---|
 | `xzh monitor summary` | — | 品牌 · 查询 | 查看概览工作进展 |
 | `xzh monitor overview` | `--end` `--intent` `--curve` `--period` `--source` `--start-id` | 品牌 · 查询 | 查看监测概览 |
+| `xzh monitor history` | — | 品牌 · 查询 | 查看网页监测日期 |
+| `xzh monitor round <round_id>` | — | 品牌 · 查询 | 查看网页监测轮次 |
+| `xzh monitor api-sample <run_id>` | — | 品牌 · 查询 | 查看接口监测原题和结果 |
 | `xzh monitor answers` | `--offset` `--limit` `--review-only` | 品牌 · 查询 | 分页读取监测原话 |
-| `xzh monitor source-platforms` | `--scope` `--comparable` `--source` `--sample-id` | 品牌 · 查询 | 查看信源平台分布 |
+| `xzh monitor source-platforms` | `--scope` `--comparable` `--source` `--sample-id` `--answers-only` | 品牌 · 查询 | 查看信源平台分布。接口回答须同时指定 --source api 和 --sample-id，网页监测默认优先取本期最近已结束的一轮 |
 | `xzh monitor state` | — | 品牌 · 查询 | 查看监测状态与本轮补齐清单 |
 | `xzh monitor repair <round_id>` | **`--plan-revision`** `--ids` `--group` `--collector-id` `--request-id` `--estimate` `--confirm-token-cost` | 品牌 · 按方案计费的写入 | 按清单版本补齐网页监测，指定 --group 或 --ids。沿用原任务执行方式，按选择预估会员 Token。补采还需本人确认并指定原助手。 |
 | `xzh monitor run` | `--file` `--speed` `--confirm-token-cost` `--estimate` `--cloud` | 品牌 · 按方案计费的写入 | 发起网页监测并由 AI 判定。云端推理消耗会员 Token，试点由 Agent 推理时不扣小纸鹤 Token。 |
@@ -200,7 +203,7 @@
 | `xzh monitor answer expedite <answer_id>` | **`--task-id`** `--request-id` | 品牌 · 写入 | 仅加急指定的排队任务，状态变化时停止，不另建判定 |
 | `xzh monitor answer rejudge <answer_id>` | `--file` `--request-id` `--confirm-token-cost` `--estimate` `--cloud` | 品牌 · 按方案计费的写入 | 重新判定回答，仅提前执行排队任务请用 monitor answer expedite。云端推理消耗会员 Token，试点由 Agent 推理时不扣小纸鹤 Token。 |
 
-### 9. 问题集（9 条）
+### 9. 问题集（11 条）
 
 | 命令与位置参数 | 选项 | 范围与操作 | 用途与费用 |
 |---|---|---|---|
@@ -208,6 +211,8 @@
 | `xzh question draft-save` | `--file` | 品牌 · 写入 | 保存问题草稿 |
 | `xzh question confirm` | `--file` `--request-id` | 品牌 · 写入 | 确认问题集 |
 | `xzh question change` | `--file` `--request-id` | 品牌 · 写入 | 调整问题 |
+| `xzh question facts` | `--file` `--request-id` | 品牌 · 写入 | 调整问题的应提及品牌事实 |
+| `xzh question restore` | `--file` `--request-id` | 品牌 · 写入 | 将历史问题集恢复为新版本 |
 | `xzh question history` | `--before` | 品牌 · 查询 | 查看问题历史 |
 | `xzh question classify` | `--file` `--request-id` `--confirm-token-cost` `--estimate` | 品牌 · 收费写入 | AI分类问题。AI分类问题会消耗会员 Token，按实际用量计费。 |
 | `xzh question generate-status` | `--kind` | 品牌 · 查询 | 查看问题生成进度 |
@@ -365,6 +370,7 @@
 | `--account-id` | 视频平台的连接编号 |
 | `--action` | 操作类型 |
 | `--answer-run-id` | 接口回答诊断的轮次编号 |
+| `--answers-only` | 只查看回答引用的信源，不附带 AI 搜索结果 |
 | `--attempt` | 本次视频任务的轮次，从 1 开始 |
 | `--before` | 历史版本上界 |
 | `--brand` | 品牌编号或团队审计筛选 |
